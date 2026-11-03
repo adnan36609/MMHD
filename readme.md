@@ -21,7 +21,7 @@ MMHD is a research prototype for **scene-level binary humor detection** using in
 | Records marked unavailable by the primary inference pipeline | 999 |
 
 Dataset accounting: `7,289 accepted + 79 diversity rejections = 7,368 candidates`.
-Evaluation funnel: 540 annotated → 391 complete-case for the primary comparison (TODO: state the exact criterion, e.g. text and audio both present) → 343 with all five streams for the ablation.
+Evaluation funnel: 540 annotated → 391 complete-case samples with text, audio features, visual features, and source-video IDs → 343 samples with all five streams for the ablation.
 The corpus is not fully human-labeled: full-corpus inference is not the same as supervised training or held-out evaluation.
 
 ## 1. Project workflow
@@ -161,7 +161,7 @@ Structural validity does not guarantee semantic quality: transcripts may be nois
 
 Scenes were sampled without using humor labels, balanced across the 24 source videos and spread across modality patterns (fixed random seed). The labeled set is therefore **not prevalence-proportional**, and its humorous share does not estimate how often scenes in the whole corpus are humorous.
 
-100 round-2 scenes were labeled independently by a second annotator who did not see the primary labels. Raw agreement was 61% (61/100); Cohen's kappa = TODO. The 39 disagreements were adjudicated. Annotators reviewed extracted audio, two keyframes, and transcript/OCR text, not the original video clips. The labels carry real subjectivity noise, which limits the scores any model can reach on this set.
+100 round-2 scenes were labeled independently by a second annotator who did not see the primary labels. Raw agreement was 61% (61/100); Cohen's kappa = 0.2383. The 39 disagreements were adjudicated. Annotators reviewed extracted audio, two keyframes, and transcript/OCR text, not the original video clips. The labels carry real subjectivity noise, which limits the scores any model can reach on this set.
 
 ## 5. Supervised evaluation results
 
@@ -172,7 +172,7 @@ All results use source-video-grouped evaluation. Subsets differ in size and comp
 | Component | Method |
 |---|---|
 | Text | TF-IDF (word 1-2 grams) + class-balanced logistic regression |
-| Audio | Handcrafted acoustic features (TODO: list them, e.g. zero-crossing mean, ...) + StandardScaler + class-balanced logistic regression |
+| Audio | 13 extracted audio features (duration, RMS statistics, zero-crossing statistics, spectral centroid statistics, spectral bandwidth, 85% spectral roll-off, spectral-flatness statistics, and silence-frame ratio) + StandardScaler + class-balanced logistic regression |
 | Fusion | Equal-weight probability average (50:50) |
 | Evaluation | 5-fold GroupKFold by source video, so no video appears in both train and test |
 
