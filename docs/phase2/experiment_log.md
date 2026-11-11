@@ -91,14 +91,93 @@ This ledger records historical Phase-I experimental benchmarks, Milestone 0 veri
 
 ---
 
-## 3. Phase-II Planned Experiment Register (Milestone 1+)
+## 3. Phase-II Completed Experiments
 
-| Planned Run ID | Target Milestone | Objective & Hypothesis | Evaluation Protocol | Status |
+### Experiment EXP-P2-01: Text + Audio Late-Fusion Nested Calibration
+- **Date Completed:** 11 November 2026 (UTC: 2026-11-11T20:56:22)
+- **Script:** `src/calibrate_late_fusion_nested.py` (untracked)
+- **Artifacts:** `results/phase2_v09/exp_p2_01_nested_calibration/` (untracked)
+  - `metrics.json`, `oof_predictions.csv`, `calibration_fit_predictions.csv`, `reliability_diagram.png`
+- **Dataset Subset:** 391 complete-case annotated samples from 24 source videos (179 humorous, 212 non-humorous).
+- **Base Predictor:** Fixed 50:50 arithmetic mean of TF-IDF + LogisticRegression text probability and 13-feature + StandardScaler + LogisticRegression audio probability (Phase-I equal-weight late fusion). Fusion weights not re-tuned.
+- **Evaluation Protocol:** 5-fold outer `GroupKFold` / 5-fold inner `GroupKFold`, grouped by `video_id`. Calibrators fitted on inner OOF probabilities from outer-training videos only. Outer held-out videos not used to fit calibrators. Historical baseline parity check passed (max absolute probability difference: 9.8×10⁻⁷ < 2×10⁻⁶ tolerance).
+- **Bootstrap:** 2,000-replicate paired source-video cluster bootstrap (seed 42). Delta = raw metric − calibrated metric; positive favours calibration.
+
+**Primary Metric Results:**
+
+| Metric | Raw | Platt | Isotonic |
+|---|---:|---:|---:|
+| Brier Score | 0.234841 | 0.234366 | 0.234011 |
+| Log Loss | 0.662456 | 0.661571 | 0.747413 |
+| ECE (10-bin equal-freq) | 0.055078 | 0.054799 | 0.058829 |
+
+**Bootstrap Confidence Intervals (95th-percentile):**
+
+| Metric | Platt CI | Isotonic CI |
+|---|---|---|
+| Brier Score Δ | [−0.00558, +0.00701] | [−0.00733, +0.00831] |
+| Log Loss Δ | [−0.01156, +0.01419] | [−0.27837, +0.01650] |
+| ECE Δ | [−0.03174, +0.04636] | [−0.03407, +0.06262] |
+
+All 95% confidence intervals span zero. The proportion of bootstrap replicates with Δ > 0 ranged from 0.27 (isotonic log loss) to 0.76 (isotonic ECE).
+
+**Conclusion:** Neither Platt scaling nor isotonic regression demonstrated a statistically reliable improvement in calibration quality relative to the raw probabilities. Isotonic calibration notably worsened log loss (raw 0.6625 → isotonic 0.7474); this worsening was not reliably excluded by the bootstrap CI due to the wide interval. Raw late-fusion probabilities are retained as the Phase-II confidence baseline.
+
+**Caveats:**
+1. Only 24 independent source-video clusters are available; bootstrap confidence intervals may be unstable.
+2. Evaluation covers the 391-record complete-case subset only, not the full 7,289-record corpus.
+3. Platt scaling is the pre-specified primary calibrator; isotonic regression was exploratory and may overfit at this sample size.
+4. A calibration improvement does not by itself imply improved humor classification performance.
+
+---
+
+### Experiment EXP-P2-02: Audio-Only Model Nested Calibration
+- **Date Completed:** 11 November 2026 (UTC: 2026-11-11T21:07:30)
+- **Script:** `src/calibrate_audio_nested.py` (untracked)
+- **Artifacts:** `results/phase2_v09/exp_p2_02_audio_calibration/` (untracked)
+  - `metrics.json`, `oof_predictions.csv`, `calibration_fit_predictions.csv`, `fold_audit.csv`, `reliability_diagram.png`
+- **Dataset Subset:** 391 complete-case annotated samples from 24 source videos (179 humorous, 212 non-humorous). Same cohort as EXP-P2-01.
+- **Base Predictor:** 13 acoustic features + StandardScaler + class-weighted LogisticRegression (Phase-I audio-only baseline). Calibrated independently of the late-fusion predictor.
+- **Evaluation Protocol:** 5-fold outer `GroupKFold` / 5-fold inner `GroupKFold`, grouped by `video_id`. Calibrators fitted on inner OOF probabilities from outer-training videos only. Fold audit confirmed `source_video_overlap = 0` across all five outer folds. Historical late-fusion parity check not applicable (audio-only experiment).
+- **Bootstrap:** 2,000-replicate paired source-video cluster bootstrap (seed 42). Delta = raw metric − calibrated metric; positive favours calibration.
+
+**Primary Metric Results:**
+
+| Metric | Raw | Platt | Isotonic |
+|---|---:|---:|---:|
+| Brier Score | 0.233395 | 0.233114 | 0.233821 |
+| Log Loss | 0.663435 | 0.659186 | 0.662617 |
+| ECE (10-bin equal-freq) | 0.061943 | 0.059937 | 0.064401 |
+
+**Bootstrap Confidence Intervals (95th-percentile):**
+
+| Metric | Platt CI | Isotonic CI |
+|---|---|---|
+| Brier Score Δ | [−0.00895, +0.01014] | [−0.00720, +0.00648] |
+| Log Loss Δ | [−0.01621, +0.02692] | [−0.01534, +0.01701] |
+| ECE Δ | [−0.05088, +0.04898] | [−0.06056, +0.03551] |
+
+All 95% confidence intervals span zero. Platt scaling showed marginally better point estimates across all three metrics, but no metric difference was reliably excluded from zero by the bootstrap.
+
+**Conclusion:** Neither calibration method demonstrated a statistically reliable improvement over raw audio-only probabilities. Platt scaling has the best point estimates but the CI includes zero. Raw audio-only probabilities are retained as the Phase-II baseline for the audio-only fallback path. This experiment does not validate calibration quality for the separate audio-only fallback population (616 records) across the full corpus.
+
+**Caveats:**
+1. Only 24 independent source-video clusters are available; bootstrap confidence intervals may be unstable.
+2. Evaluation covers the 391-record complete-case subset only, not the 616 audio-only fallback records.
+3. Isotonic regression is exploratory and shows no reliable benefit at this sample size.
+4. EXP-P2-02 does not supersede EXP-P2-01; the two experiments assess different predictors over the same cohort.
+
+---
+
+## 4. Phase-II Experiment Register
+
+| Run ID | Target Milestone | Objective & Hypothesis | Evaluation Protocol | Status |
 |---|---|---|---|:---:|
-| **EXP-P2-01** | Milestone 1 | Nested Source-Video Platt Scaling & Isotonic Calibration | Inner-OOF calibration evaluated on outer held-out folds (ECE, Brier) | Proposed — awaiting authorization |
-| **EXP-P2-02** | Milestone 2 | Controlled Audio Encoder Ablation: 13 Features vs. Pretrained WavLM | 391 complete-case 5-fold GroupKFold with cluster bootstrap CI | Pending |
+| **EXP-P2-01** | Milestone 1 | Nested Source-Video Platt Scaling & Isotonic Calibration of Text+Audio Late Fusion | 5-fold outer / 5-fold inner GroupKFold; inner OOF calibration; ECE, Brier, Log Loss; 2,000-replicate cluster bootstrap | **COMPLETED** (inconclusive — retain raw probabilities) |
+| **EXP-P2-02** | Milestone 1 | Nested Source-Video Platt Scaling & Isotonic Calibration of Audio-Only Baseline | 5-fold outer / 5-fold inner GroupKFold; inner OOF calibration; ECE, Brier, Log Loss; 2,000-replicate cluster bootstrap | **COMPLETED** (inconclusive — retain raw probabilities) |
 | **EXP-P2-03** | Milestone 2 | Controlled Vision Encoder Ablation: Color Stats vs. SigLIP / DINOv2 | 391 complete-case 5-fold GroupKFold with cluster bootstrap CI | Pending |
 | **EXP-P2-04** | Milestone 3 | Gated Multimodal Alignment (GMU) vs. Fixed 50:50 Late Fusion | 343 complete-case 5-stream GroupKFold with modal dropout | Pending |
 | **EXP-P2-05** | Milestone 4 | Multi-speaker & Dialogue Continuity Diagnostic | Audit of 540 scenes for speaker turns and listener reaction availability | Pending |
 | **EXP-P2-06** | Milestone 5 | Grounded Rationale Generation & Extractive Target Evaluation | Precision/recall against verified target subset; non-causal evaluation | Pending |
 | **EXP-P2-07** | Milestone 6 | External Benchmark Transfer Evaluation on UR-FUNNY | Cross-dataset zero-shot and fine-tuned transfer | Pending |
+| **EXP-P2-08** | Milestone 2 | Controlled Audio Encoder Ablation: 13 Acoustic Features vs. Pretrained WavLM | 391 complete-case 5-fold GroupKFold with cluster bootstrap CI | Pending |

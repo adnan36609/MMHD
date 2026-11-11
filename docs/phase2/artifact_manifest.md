@@ -127,3 +127,33 @@ Large generated files (`results/**/*.csv`, `results/**/*.joblib`, `results/**/*.
 * Tracked scripts and documented configurations provide reproduction procedures for the experiments. Exact reproduction may depend on the availability of ignored artifacts, source media, model weights, dependency versions, and the original execution environment.
 * Automated tests in `tests/test_artifact_availability.py` check the presence and integrity of required Phase-I assets available on the active workstation. They do not guarantee that all assets are present in a fresh clone or that every experiment can be reproduced in a different environment.
 
+---
+
+## 4. Phase-II Artifact Register (Milestone 1+)
+
+All Phase-II additions are stored under dedicated versioned paths (`results/phase2_v09/`, `src/calibrate_*.py`) to ensure zero modification of Phase-I assets.
+
+### A. Phase-II Experiment Code
+| Artifact Path | Git Status | Local Status | Target Milestone | Description |
+|---|:---:|:---:|---|---|
+| `src/calibrate_late_fusion_nested.py` | Untracked | Present | Milestone 1 (EXP-P2-01) | 5×5 nested GroupKFold calibration script for text+audio late fusion with paired cluster bootstrap. |
+| `src/calibrate_audio_nested.py` | Untracked | Present | Milestone 1 (EXP-P2-02) | 5×5 nested GroupKFold calibration script for audio-only model with zero-leakage fold audit. |
+
+### B. Phase-II Experiment Outputs (`results/phase2_v09/`)
+| Artifact Path | Git Status | Local Status | Role in Project | Description |
+|---|:---:|:---:|---|---|
+| `results/phase2_v09/exp_p2_01_nested_calibration/metrics.json` | Untracked | Present | EXP-P2-01 | Machine-readable metrics: Brier, Log Loss, ECE, bootstrap CIs, fold parameters. |
+| `results/phase2_v09/exp_p2_01_nested_calibration/oof_predictions.csv` | Untracked | Present | EXP-P2-01 | 391 sample out-of-fold predictions (`sample_id, video_id, fold, y_true, y_pred, p_humorous`). |
+| `results/phase2_v09/exp_p2_01_nested_calibration/calibration_fit_predictions.csv` | Untracked | Present | EXP-P2-01 | Inner OOF predictions from outer-training videos used solely to fit outer calibrators. |
+| `results/phase2_v09/exp_p2_01_nested_calibration/reliability_diagram.png` | Untracked | Present | EXP-P2-01 | 10-bin equal-frequency reliability diagram (raw, Platt, isotonic curves). |
+| `results/phase2_v09/exp_p2_02_audio_calibration/metrics.json` | Untracked | Present | EXP-P2-02 | Machine-readable audio calibration metrics: Brier, Log Loss, ECE, bootstrap comparisons. |
+| `results/phase2_v09/exp_p2_02_audio_calibration/oof_predictions.csv` | Untracked | Present | EXP-P2-02 | 391 sample out-of-fold predictions for audio baseline with raw, Platt, isotonic probabilities. |
+| `results/phase2_v09/exp_p2_02_audio_calibration/calibration_fit_predictions.csv` | Untracked | Present | EXP-P2-02 | Inner OOF fit predictions for audio calibrators. |
+| `results/phase2_v09/exp_p2_02_audio_calibration/fold_audit.csv` | Untracked | Present | EXP-P2-02 | Audit verification verifying 0 source video overlap across all 5 outer folds. |
+| `results/phase2_v09/exp_p2_02_audio_calibration/reliability_diagram.png` | Untracked | Present | EXP-P2-02 | 10-bin reliability diagram for audio-only raw vs. calibrated probabilities. |
+
+### C. Preserved Backups
+| Artifact Path | Git Status | Local Status | Role in Project | Description |
+|---|:---:|:---:|---|---|
+| `docs/phase2_backup_20261112_024630/` | Untracked | Present | Backup | Timestamped pre-experiment documentation snapshot (preserved; do not delete). |
+

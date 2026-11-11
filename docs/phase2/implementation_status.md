@@ -1,6 +1,6 @@
 # Phase-II Implementation Status: Mentor Architecture Mapping
 
-This document maps the mentor's 13-component multimodal architecture against the actual MMHD repository implementation as of Milestone 0 (Baseline Hardening).
+This document maps the mentor's 13-component multimodal architecture against the actual MMHD repository implementation following Milestone 1 nested calibration evaluation.
 
 ### Permitted Implementation Status Codes:
 - **A. IMPLEMENTED AND VERIFIED:** Fully implemented in source code and independently verified through tests and source-video-grouped evaluation.
@@ -27,7 +27,7 @@ This document maps the mentor's 13-component multimodal architecture against the
 | **9** | **Humor Detection Head** | **A**<br>(IMPLEMENTED AND VERIFIED) | `src/compare_late_fusion_540.py`<br>`src/predict_full_corpus_humor.py` | Binary humor detection verified with GroupKFold out-of-fold predictions and full-corpus batch inference. | **Limitation:** Binary only; high false-positive rate on non-humorous energetic dialogue.<br>*Phase-II:* Multi-task head predicting humor subtypes. |
 | **10** | **Target Identification** | **D**<br>(PROTOTYPE / EXPLORATORY) | `src/identify_humor_targets.py` | 10 regex lexical cues + spaCy NER extracted 14 candidates across 7,289 records. | **Missing:** Ground-truth target annotations. Brittle lexical cues miss unstated, visual, or ironic targets.<br>*Phase-II:* Extractive QA framing evaluated against human target annotations. |
 | **11** | **Explanation Generator** | **D**<br>(PROTOTYPE / EXPLORATORY) | `src/explain_full_corpus_humor.py` | Template formatting linear regression feature weights (top words and acoustic metrics). | **Epistemic Limitation:** Descriptive linear correlations are not causal explanations.<br>*Phase-II:* Structured 3-part evidence-grounded rationales. |
-| **12** | **Confidence Estimator** | **D**<br>(PROTOTYPE / EXPLORATORY) | `src/predict_full_corpus_humor.py` | Heuristic decision boundary margin (`abs(P - 0.5) * 2`). Probabilities currently uncalibrated. | **Methodological Need:** Replace raw margins with nested, leakage-free Platt scaling or isotonic regression.<br>*Phase-II:* Milestone 1 priority. |
+| **12** | **Confidence Estimator** | **D**<br>(PROTOTYPE / EXPLORATORY) | `src/predict_full_corpus_humor.py`<br>`src/calibrate_late_fusion_nested.py`<br>`src/calibrate_audio_nested.py` | Heuristic decision boundary margin (`abs(P - 0.5) * 2`). Nested 5×5 GroupKFold calibration evaluated for late fusion (EXP-P2-01) and audio-only baseline (EXP-P2-02) across 391 complete-case samples. | **Experimental Finding:** Neither Platt scaling nor isotonic regression showed statistically reliable improvement (all 2,000-replicate paired cluster bootstrap 95% CIs span zero; isotonic notably worsened late-fusion log loss). Raw probabilities retained as baseline.<br>*Limitations:* Evaluated on 391 complete cases across 24 source videos; does not validate calibration across the 7,289-record corpus or 616 audio-only fallbacks.<br>*Phase-II:* Calibration remains open exploratory research. |
 | **13** | **Final Output** | **A**<br>(IMPLEMENTED AND VERIFIED) | `src/mmhd_dashboard.py`<br>`src/enrich_structured_output_with_context.py` | Structured CSV exports with sample IDs, metadata, probabilities, and interactive Streamlit explorer. | **Action:** Expand schema to incorporate calibrated confidence and fine-grained rationales once validated. |
 
 ---
@@ -48,7 +48,7 @@ This document maps the mentor's 13-component multimodal architecture against the
    - Component 5: Conversation Memory Module (Chronological camera cut context logged; not dialogue memory).
    - Component 10: Target Identification (Lexical regex extracted 14 candidates; unvalidated).
    - Component 11: Explanation Generator (Linear parameter weights formatted; non-causal).
-   - Component 12: Confidence Estimator (Heuristic decision margin; uncalibrated).
+   - Component 12: Confidence Estimator (Heuristic decision margin; nested calibration evaluated in EXP-P2-01/02 but yielded inconclusive results, so raw probabilities retained).
 
 4. **E. NOT IMPLEMENTED (3 components):**
    - Component 6: Speaker-Listener Graph.

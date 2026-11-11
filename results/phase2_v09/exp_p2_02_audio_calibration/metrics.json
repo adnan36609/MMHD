@@ -1,0 +1,342 @@
+{
+  "experiment_id": "EXP-P2-02",
+  "status": "completed",
+  "timestamp_utc": "2026-11-11T21:07:30.756027+00:00",
+  "purpose": "Evaluate nested source-video-grouped calibration of the audio-only fallback model.",
+  "cohort": {
+    "samples": 391,
+    "source_videos": 24,
+    "label_counts": {
+      "non_humorous": 212,
+      "humorous": 179
+    }
+  },
+  "protocol": {
+    "outer_cv": "GroupKFold",
+    "outer_folds": 5,
+    "inner_cv": "GroupKFold",
+    "inner_folds": 5,
+    "base_model": "Audio-only LogisticRegression with StandardScaler; existing baseline configuration.",
+    "calibration_fit": "Inner out-of-fold audio probabilities from outer-training videos only.",
+    "evaluation": "Outer held-out source videos; raw, Platt and isotonic probabilities.",
+    "threshold_for_supplementary_classification_metrics": 0.5
+  },
+  "metrics": {
+    "primary": [
+      "brier_score",
+      "log_loss",
+      "ece_equal_frequency_10_bins"
+    ],
+    "supplementary": [
+      "roc_auc",
+      "accuracy_at_0_5",
+      "balanced_accuracy_at_0_5",
+      "macro_f1_at_0_5"
+    ],
+    "by_method": {
+      "raw": {
+        "brier_score": 0.2333951510188687,
+        "log_loss": 0.6634348369502662,
+        "ece_equal_frequency_10_bins": 0.061942868576158765,
+        "roc_auc": 0.6595604511436703,
+        "accuracy_at_0_5": 0.6265984654731458,
+        "balanced_accuracy_at_0_5": 0.6252239907241488,
+        "macro_f1_at_0_5": 0.6248094011251906,
+        "reliability_bins": [
+          {
+            "count": 40,
+            "mean_predicted_probability": 0.21206573947460475,
+            "observed_humorous_frequency": 0.25
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.30603251439921914,
+            "observed_humorous_frequency": 0.38461538461538464
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.3722258540947842,
+            "observed_humorous_frequency": 0.2564102564102564
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.41663163722304813,
+            "observed_humorous_frequency": 0.38461538461538464
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.4653323981961904,
+            "observed_humorous_frequency": 0.38461538461538464
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5124066391217249,
+            "observed_humorous_frequency": 0.4358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5704948996556924,
+            "observed_humorous_frequency": 0.5384615384615384
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.6192053295352665,
+            "observed_humorous_frequency": 0.5641025641025641
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.6938387447391781,
+            "observed_humorous_frequency": 0.6666666666666666
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.8021096065067259,
+            "observed_humorous_frequency": 0.717948717948718
+          }
+        ]
+      },
+      "platt": {
+        "brier_score": 0.23311417094353185,
+        "log_loss": 0.6591860792125777,
+        "ece_equal_frequency_10_bins": 0.05993741900352933,
+        "roc_auc": 0.6558975440075894,
+        "accuracy_at_0_5": 0.618925831202046,
+        "balanced_accuracy_at_0_5": 0.6029303257088647,
+        "macro_f1_at_0_5": 0.5955500017355687,
+        "reliability_bins": [
+          {
+            "count": 40,
+            "mean_predicted_probability": 0.31338939560858003,
+            "observed_humorous_frequency": 0.3
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.36547550650085264,
+            "observed_humorous_frequency": 0.3333333333333333
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.39468282677875777,
+            "observed_humorous_frequency": 0.3333333333333333
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.4160204210020227,
+            "observed_humorous_frequency": 0.358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.4410945201502655,
+            "observed_humorous_frequency": 0.41025641025641024
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.46275590894627994,
+            "observed_humorous_frequency": 0.358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.4886335389526397,
+            "observed_humorous_frequency": 0.5897435897435898
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.514569371271134,
+            "observed_humorous_frequency": 0.5384615384615384
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5500657189606409,
+            "observed_humorous_frequency": 0.6153846153846154
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.6318899130133341,
+            "observed_humorous_frequency": 0.7435897435897436
+          }
+        ]
+      },
+      "isotonic": {
+        "brier_score": 0.23382144168908264,
+        "log_loss": 0.662617023218365,
+        "ece_equal_frequency_10_bins": 0.06440147082820917,
+        "roc_auc": 0.6443686096763992,
+        "accuracy_at_0_5": 0.629156010230179,
+        "balanced_accuracy_at_0_5": 0.6236692315800569,
+        "macro_f1_at_0_5": 0.623951182303585,
+        "reliability_bins": [
+          {
+            "count": 40,
+            "mean_predicted_probability": 0.2513499631155881,
+            "observed_humorous_frequency": 0.375
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.3212078257353164,
+            "observed_humorous_frequency": 0.38461538461538464
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.3367697368149719,
+            "observed_humorous_frequency": 0.1794871794871795
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.3782715520635585,
+            "observed_humorous_frequency": 0.38461538461538464
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.4170215347679807,
+            "observed_humorous_frequency": 0.358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.48652035171847446,
+            "observed_humorous_frequency": 0.4358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.539161470665179,
+            "observed_humorous_frequency": 0.5128205128205128
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5772124033940629,
+            "observed_humorous_frequency": 0.6153846153846154
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.6218405979270935,
+            "observed_humorous_frequency": 0.5897435897435898
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.6570584845865745,
+            "observed_humorous_frequency": 0.7435897435897436
+          }
+        ]
+      }
+    },
+    "ece_definition": "Weighted absolute gap between observed positive frequency and mean predicted probability in 10 equal-frequency bins."
+  },
+  "paired_video_cluster_bootstrap": {
+    "method": "paired source-video cluster bootstrap",
+    "independent_clusters": 24,
+    "replicates": 2000,
+    "random_state": 42,
+    "delta_definition": "raw metric minus calibrated metric; positive favors calibration",
+    "comparisons": {
+      "platt": {
+        "brier_score": {
+          "mean_delta": 0.0002686962187923099,
+          "ci_95_percentile": [
+            -0.008952545627267359,
+            0.010144082307521684
+          ],
+          "proportion_replicates_delta_gt_zero": 0.5085
+        },
+        "log_loss": {
+          "mean_delta": 0.004247027027833405,
+          "ci_95_percentile": [
+            -0.016205536928951048,
+            0.02692235366238155
+          ],
+          "proportion_replicates_delta_gt_zero": 0.646
+        },
+        "ece": {
+          "mean_delta": -0.00022901271577913706,
+          "ci_95_percentile": [
+            -0.05087758242595839,
+            0.04898180614734967
+          ],
+          "proportion_replicates_delta_gt_zero": 0.498
+        }
+      },
+      "isotonic": {
+        "brier_score": {
+          "mean_delta": -0.00047713680697065075,
+          "ci_95_percentile": [
+            -0.007204714369420778,
+            0.0064813303338785945
+          ],
+          "proportion_replicates_delta_gt_zero": 0.442
+        },
+        "log_loss": {
+          "mean_delta": 0.0007066782509442846,
+          "ci_95_percentile": [
+            -0.01533891136220531,
+            0.017010493343143238
+          ],
+          "proportion_replicates_delta_gt_zero": 0.5195
+        },
+        "ece": {
+          "mean_delta": -0.0106671059440784,
+          "ci_95_percentile": [
+            -0.060559574888875506,
+            0.035511941142936286
+          ],
+          "proportion_replicates_delta_gt_zero": 0.3475
+        }
+      }
+    },
+    "caution": "Only 24 independent source videos are available; percentile intervals may be unstable and should be interpreted cautiously."
+  },
+  "fold_audit": [
+    {
+      "outer_fold": 1,
+      "train_samples": 309,
+      "test_samples": 82,
+      "train_source_videos": 19,
+      "test_source_videos": 5,
+      "inner_folds": 5,
+      "calibration_fit_samples": 309,
+      "source_video_overlap": 0
+    },
+    {
+      "outer_fold": 2,
+      "train_samples": 311,
+      "test_samples": 80,
+      "train_source_videos": 19,
+      "test_source_videos": 5,
+      "inner_folds": 5,
+      "calibration_fit_samples": 311,
+      "source_video_overlap": 0
+    },
+    {
+      "outer_fold": 3,
+      "train_samples": 312,
+      "test_samples": 79,
+      "train_source_videos": 19,
+      "test_source_videos": 5,
+      "inner_folds": 5,
+      "calibration_fit_samples": 312,
+      "source_video_overlap": 0
+    },
+    {
+      "outer_fold": 4,
+      "train_samples": 322,
+      "test_samples": 69,
+      "train_source_videos": 20,
+      "test_source_videos": 4,
+      "inner_folds": 5,
+      "calibration_fit_samples": 322,
+      "source_video_overlap": 0
+    },
+    {
+      "outer_fold": 5,
+      "train_samples": 310,
+      "test_samples": 81,
+      "train_source_videos": 19,
+      "test_source_videos": 5,
+      "inner_folds": 5,
+      "calibration_fit_samples": 310,
+      "source_video_overlap": 0
+    }
+  ],
+  "historical_baseline_parity": {
+    "performed": false,
+    "reason": "This experiment evaluates audio-only calibration; the EXP-P2-01 late-fusion parity check is not applicable."
+  },
+  "interpretation_caution": "The calibration cohort is the 391-record complete-case subset. Results do not independently establish calibration quality for the separate audio-only fallback population across the full 7,289-record corpus."
+}
