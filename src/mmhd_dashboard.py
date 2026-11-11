@@ -522,7 +522,7 @@ with tab_sample:
                         st.image(
                             str(image_path),
                             caption=f"Keyframe {i + 1}",
-                            use_container_width=True,
+                            use_column_width=True,
                         )
                     displayed_images += 1
 
@@ -1492,7 +1492,7 @@ with tab_corpus:
                     st.image(
                         str(image_file),
                         caption=f"Keyframe {index}",
-                        use_container_width=True,
+                        use_column_width=True,
                     )
                     image_count += 1
 
@@ -1685,9 +1685,9 @@ with tab_corpus:
             metric_right.metric(
                 "Text–visual attention macro F1",
                 f"{attention_macro_f1:.4f}",
-                delta=(f"{attention_macro_f1 - baseline_macro_f1:+.4f}"),
-                delta_description="versus text–audio baseline",
+                delta=f"{attention_macro_f1 - baseline_macro_f1:+.4f}",
             )
+            st.caption("Change relative to the text–audio baseline.")
 
             baseline_roc_auc = float(baseline_metrics["roc_auc_humorous"])
             attention_roc_auc = float(attention_metrics["roc_auc_humorous"])
