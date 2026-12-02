@@ -50,3 +50,7 @@ annotations/master_humor_annotations_540.csv
 
 # Generated cross-modal embedding cache
 results/expanded_540/cross_modal_reasoning/text_token_embeddings.npz
+
+.vscode/
+data/cached_embeddings/
+tmp_*.py
