@@ -1,0 +1,732 @@
+{
+  "experiment_id": "EXP-P2-01",
+  "experiment_name": "Nested source-video-grouped calibration of fixed text-audio late fusion",
+  "created_at_utc": "2026-11-11T20:56:22.628927+00:00",
+  "status": "completed",
+  "dataset": {
+    "cohort": "Phase-I expanded_540 complete-case text+audio+visual cohort",
+    "sample_count": 391,
+    "source_video_group_count": 24,
+    "label_counts": {
+      "humorous": 179,
+      "non_humorous": 212
+    },
+    "positive_class": "humorous",
+    "cohort_loader": "compare_multimodal_540.load_records"
+  },
+  "base_predictor": {
+    "text_model": "existing TF-IDF (unigrams+bigrams) + class-weighted LogisticRegression",
+    "audio_model": "existing StandardScaler + class-weighted LogisticRegression",
+    "late_fusion": "fixed arithmetic mean: 0.5 * text_probability + 0.5 * audio_probability",
+    "fusion_weights_tuned": false,
+    "training_code_reused_from": "src/compare_multimodal_540.py"
+  },
+  "evaluation_protocol": {
+    "outer_splitter": "GroupKFold",
+    "outer_splits": 5,
+    "inner_splitter": "GroupKFold",
+    "inner_splits": 5,
+    "grouping_variable": "video_id",
+    "random_state_for_base_models": 42,
+    "outer_fold_assignments_saved": true,
+    "inner_calibration_fit_predictions_saved": true,
+    "calibration_fit_uses_only_inner_oof_predictions": true,
+    "outer_test_labels_used_for_calibration": false
+  },
+  "calibration_methods": {
+    "platt": {
+      "role": "primary",
+      "method": "LogisticRegression on logit-transformed inner OOF late-fusion probabilities",
+      "C": 1000000.0,
+      "solver": "lbfgs",
+      "max_iter": 2000
+    },
+    "isotonic": {
+      "role": "exploratory",
+      "method": "IsotonicRegression",
+      "out_of_bounds": "clip",
+      "caution": "Potential overfitting with the available calibration sample size."
+    }
+  },
+  "metrics": {
+    "primary": [
+      "brier_score",
+      "log_loss",
+      "ece_equal_frequency_10_bins"
+    ],
+    "supplementary": [
+      "roc_auc",
+      "accuracy_at_0_5",
+      "balanced_accuracy_at_0_5",
+      "macro_f1_at_0_5"
+    ],
+    "by_method": {
+      "raw": {
+        "brier_score": 0.2348413331869707,
+        "log_loss": 0.6624560222606364,
+        "ece_equal_frequency_10_bins": 0.055078276746536356,
+        "roc_auc": 0.6506798777274164,
+        "accuracy_at_0_5": 0.6317135549872123,
+        "balanced_accuracy_at_0_5": 0.6316801939496153,
+        "macro_f1_at_0_5": 0.6306481238520074,
+        "reliability_bins": [
+          {
+            "count": 40,
+            "mean_predicted_probability": 0.3376760948506614,
+            "observed_humorous_frequency": 0.325
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.39753094634852465,
+            "observed_humorous_frequency": 0.3333333333333333
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.4306115954608569,
+            "observed_humorous_frequency": 0.3333333333333333
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.45633691442741264,
+            "observed_humorous_frequency": 0.2564102564102564
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.48360727314940577,
+            "observed_humorous_frequency": 0.38461538461538464
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.509177032618421,
+            "observed_humorous_frequency": 0.5128205128205128
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5408987003588052,
+            "observed_humorous_frequency": 0.5128205128205128
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5739006789225904,
+            "observed_humorous_frequency": 0.6153846153846154
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.6157821667861669,
+            "observed_humorous_frequency": 0.6153846153846154
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.6871113615576157,
+            "observed_humorous_frequency": 0.6923076923076923
+          }
+        ]
+      },
+      "platt": {
+        "brier_score": 0.2343656733656565,
+        "log_loss": 0.6615708857017812,
+        "ece_equal_frequency_10_bins": 0.054798610860509356,
+        "roc_auc": 0.6443290819015495,
+        "accuracy_at_0_5": 0.6214833759590793,
+        "balanced_accuracy_at_0_5": 0.6065932328449457,
+        "macro_f1_at_0_5": 0.6008002207505518,
+        "reliability_bins": [
+          {
+            "count": 40,
+            "mean_predicted_probability": 0.3184603529927448,
+            "observed_humorous_frequency": 0.325
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.3642856621647571,
+            "observed_humorous_frequency": 0.358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.3948900012208549,
+            "observed_humorous_frequency": 0.358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.41826183802798994,
+            "observed_humorous_frequency": 0.23076923076923078
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.44069071289365463,
+            "observed_humorous_frequency": 0.4358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.4611693274081746,
+            "observed_humorous_frequency": 0.41025641025641024
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.48970114096386524,
+            "observed_humorous_frequency": 0.5897435897435898
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5198709109746926,
+            "observed_humorous_frequency": 0.5641025641025641
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5570971212896938,
+            "observed_humorous_frequency": 0.6153846153846154
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.6366111642264373,
+            "observed_humorous_frequency": 0.6923076923076923
+          }
+        ]
+      },
+      "isotonic": {
+        "brier_score": 0.23401135368897907,
+        "log_loss": 0.7474126864289856,
+        "ece_equal_frequency_10_bins": 0.0588287857107812,
+        "roc_auc": 0.6430378412564562,
+        "accuracy_at_0_5": 0.6265984654731458,
+        "balanced_accuracy_at_0_5": 0.6195715189206282,
+        "macro_f1_at_0_5": 0.6196092542246389,
+        "reliability_bins": [
+          {
+            "count": 40,
+            "mean_predicted_probability": 0.28509533908929674,
+            "observed_humorous_frequency": 0.3
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.31754312337457624,
+            "observed_humorous_frequency": 0.28205128205128205
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.3348315667316244,
+            "observed_humorous_frequency": 0.4358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.38203026921900063,
+            "observed_humorous_frequency": 0.28205128205128205
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.4180834218623842,
+            "observed_humorous_frequency": 0.46153846153846156
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.45599031542319385,
+            "observed_humorous_frequency": 0.358974358974359
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5565935074180404,
+            "observed_humorous_frequency": 0.5128205128205128
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.5880598450954926,
+            "observed_humorous_frequency": 0.6666666666666666
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.6027086155179362,
+            "observed_humorous_frequency": 0.6666666666666666
+          },
+          {
+            "count": 39,
+            "mean_predicted_probability": 0.626548510092814,
+            "observed_humorous_frequency": 0.6153846153846154
+          }
+        ]
+      }
+    },
+    "ece_definition": "Weighted absolute gap between observed positive frequency and mean predicted probability in 10 equal-frequency bins."
+  },
+  "paired_video_cluster_bootstrap": {
+    "method": "paired source-video cluster bootstrap",
+    "independent_clusters": 24,
+    "replicates": 2000,
+    "random_state": 42,
+    "delta_definition": "raw metric minus calibrated metric; positive favors calibration",
+    "comparisons": {
+      "platt": {
+        "brier_score": {
+          "mean_delta": 0.0004535322452488763,
+          "ci_95_percentile": [
+            -0.005584568784567693,
+            0.007013855647631953
+          ],
+          "proportion_replicates_delta_gt_zero": 0.5655
+        },
+        "log_loss": {
+          "mean_delta": 0.0008411470862502677,
+          "ci_95_percentile": [
+            -0.011562754695919764,
+            0.014192337745351183
+          ],
+          "proportion_replicates_delta_gt_zero": 0.5595
+        },
+        "ece": {
+          "mean_delta": 0.006547878091218137,
+          "ci_95_percentile": [
+            -0.03174417140868173,
+            0.04635905937607142
+          ],
+          "proportion_replicates_delta_gt_zero": 0.629
+        }
+      },
+      "isotonic": {
+        "brier_score": {
+          "mean_delta": 0.0008191630285977849,
+          "ci_95_percentile": [
+            -0.007330593793458653,
+            0.00830991350420146
+          ],
+          "proportion_replicates_delta_gt_zero": 0.597
+        },
+        "log_loss": {
+          "mean_delta": -0.08277637314018733,
+          "ci_95_percentile": [
+            -0.2783670483154977,
+            0.016503520435830293
+          ],
+          "proportion_replicates_delta_gt_zero": 0.2695
+        },
+        "ece": {
+          "mean_delta": 0.016034444546317233,
+          "ci_95_percentile": [
+            -0.03407339719162432,
+            0.06262364987191989
+          ],
+          "proportion_replicates_delta_gt_zero": 0.7565
+        }
+      }
+    },
+    "caution": "Only 24 independent source videos are available; percentile intervals may be unstable and should be interpreted cautiously."
+  },
+  "historical_baseline_parity": {
+    "historical_file": "results\\expanded_540\\late_fusion\\oof_predictions.csv",
+    "sample_ids_match": true,
+    "labels_and_video_ids_match": true,
+    "max_absolute_probability_difference": 9.824582174466912e-07,
+    "tolerance": 2e-06,
+    "passed": true
+  },
+  "outer_fold_calibration_parameters": [
+    {
+      "outer_fold": 1,
+      "training_samples": 309,
+      "validation_samples": 82,
+      "training_video_groups": [
+        "5n7Jgdb5nnY",
+        "75qGla8fZNw",
+        "HUb7VzkHcVQ",
+        "JoGjIRVY9t4",
+        "LFXKZWk76Bg",
+        "MPXCoTRToM4",
+        "NB9lsn5xPsk",
+        "Tj5AF_m3-4I",
+        "Whqws6PSgY0",
+        "eFS5vxYlfY8",
+        "f6Ukgpag63w",
+        "habPb3tBBro",
+        "hqtkWqFITtM",
+        "l_4QL7g6jhI",
+        "libZUdRtrj4",
+        "uBtwY7_Zzm8",
+        "vciPkp6Pqq0",
+        "w6XdCKjRMFw",
+        "zQDzpqs7K7Q"
+      ],
+      "validation_video_groups": [
+        "0drOTHHMwQk",
+        "Cx1Ex6MU0c0",
+        "gYgveD5B-V0",
+        "hFPn3WRE18w",
+        "mAFRIsw2geY"
+      ],
+      "platt_scaling": {
+        "coefficient_on_logit_raw_probability": 0.7409798154122366,
+        "intercept": -0.18703206089288654,
+        "C": 1000000.0,
+        "solver": "lbfgs"
+      },
+      "isotonic_regression": {
+        "threshold_count": 12,
+        "x_thresholds": [
+          0.29355846014191717,
+          0.2959625303626868,
+          0.2971484887354323,
+          0.3313631439727398,
+          0.342158113799942,
+          0.4301091787403953,
+          0.4306444912275678,
+          0.48789143227776577,
+          0.4882027858991685,
+          0.533350286137715,
+          0.5343801309393161,
+          0.7459764240864928
+        ],
+        "y_thresholds": [
+          0.0,
+          0.0,
+          0.25,
+          0.25,
+          0.3194444444444444,
+          0.3194444444444444,
+          0.40298507462686567,
+          0.40298507462686567,
+          0.43902439024390244,
+          0.43902439024390244,
+          0.5853658536585366,
+          0.5853658536585366
+        ],
+        "out_of_bounds": "clip"
+      }
+    },
+    {
+      "outer_fold": 2,
+      "training_samples": 311,
+      "validation_samples": 80,
+      "training_video_groups": [
+        "0drOTHHMwQk",
+        "5n7Jgdb5nnY",
+        "75qGla8fZNw",
+        "Cx1Ex6MU0c0",
+        "LFXKZWk76Bg",
+        "MPXCoTRToM4",
+        "NB9lsn5xPsk",
+        "Tj5AF_m3-4I",
+        "Whqws6PSgY0",
+        "f6Ukgpag63w",
+        "gYgveD5B-V0",
+        "hFPn3WRE18w",
+        "habPb3tBBro",
+        "l_4QL7g6jhI",
+        "libZUdRtrj4",
+        "mAFRIsw2geY",
+        "uBtwY7_Zzm8",
+        "vciPkp6Pqq0",
+        "zQDzpqs7K7Q"
+      ],
+      "validation_video_groups": [
+        "HUb7VzkHcVQ",
+        "JoGjIRVY9t4",
+        "eFS5vxYlfY8",
+        "hqtkWqFITtM",
+        "w6XdCKjRMFw"
+      ],
+      "platt_scaling": {
+        "coefficient_on_logit_raw_probability": 0.99841434708006,
+        "intercept": -0.17728578261666011,
+        "C": 1000000.0,
+        "solver": "lbfgs"
+      },
+      "isotonic_regression": {
+        "threshold_count": 18,
+        "x_thresholds": [
+          0.2270351281757748,
+          0.27304060865735463,
+          0.29837355252558506,
+          0.34609213271530653,
+          0.34624532910284855,
+          0.4769611242927285,
+          0.4787751802461113,
+          0.501737548819438,
+          0.5024050216014627,
+          0.5120013481606901,
+          0.5120616717705262,
+          0.5388993788213406,
+          0.5412526093251786,
+          0.5711735672064087,
+          0.5721465529336248,
+          0.600743514841201,
+          0.6017426173710694,
+          0.7803893834761566
+        ],
+        "y_thresholds": [
+          0.0,
+          0.0,
+          0.15384615384615385,
+          0.15384615384615385,
+          0.3474576271186441,
+          0.3474576271186441,
+          0.391304347826087,
+          0.391304347826087,
+          0.5,
+          0.5,
+          0.5555555555555556,
+          0.5555555555555556,
+          0.5806451612903226,
+          0.5806451612903226,
+          0.6071428571428571,
+          0.6071428571428571,
+          0.6222222222222222,
+          0.6222222222222222
+        ],
+        "out_of_bounds": "clip"
+      }
+    },
+    {
+      "outer_fold": 3,
+      "training_samples": 312,
+      "validation_samples": 79,
+      "training_video_groups": [
+        "0drOTHHMwQk",
+        "75qGla8fZNw",
+        "Cx1Ex6MU0c0",
+        "HUb7VzkHcVQ",
+        "JoGjIRVY9t4",
+        "LFXKZWk76Bg",
+        "NB9lsn5xPsk",
+        "Whqws6PSgY0",
+        "eFS5vxYlfY8",
+        "f6Ukgpag63w",
+        "gYgveD5B-V0",
+        "hFPn3WRE18w",
+        "hqtkWqFITtM",
+        "libZUdRtrj4",
+        "mAFRIsw2geY",
+        "uBtwY7_Zzm8",
+        "vciPkp6Pqq0",
+        "w6XdCKjRMFw",
+        "zQDzpqs7K7Q"
+      ],
+      "validation_video_groups": [
+        "5n7Jgdb5nnY",
+        "MPXCoTRToM4",
+        "Tj5AF_m3-4I",
+        "habPb3tBBro",
+        "l_4QL7g6jhI"
+      ],
+      "platt_scaling": {
+        "coefficient_on_logit_raw_probability": 0.9967447938352808,
+        "intercept": -0.20574808127124625,
+        "C": 1000000.0,
+        "solver": "lbfgs"
+      },
+      "isotonic_regression": {
+        "threshold_count": 14,
+        "x_thresholds": [
+          0.2819772822116927,
+          0.28885675331290045,
+          0.29336741831022933,
+          0.35850259854351646,
+          0.3596886447893253,
+          0.4682663971297354,
+          0.46866983240262194,
+          0.5128895941405756,
+          0.5159008421235105,
+          0.5256255243466061,
+          0.531789968169161,
+          0.5670550140645846,
+          0.5674066096309103,
+          0.7118480619294789
+        ],
+        "y_thresholds": [
+          0.0,
+          0.0,
+          0.20833333333333334,
+          0.20833333333333334,
+          0.3402061855670103,
+          0.3402061855670103,
+          0.41379310344827586,
+          0.41379310344827586,
+          0.46153846153846156,
+          0.46153846153846156,
+          0.5897435897435898,
+          0.5897435897435898,
+          0.6075949367088608,
+          0.6075949367088608
+        ],
+        "out_of_bounds": "clip"
+      }
+    },
+    {
+      "outer_fold": 4,
+      "training_samples": 322,
+      "validation_samples": 69,
+      "training_video_groups": [
+        "0drOTHHMwQk",
+        "5n7Jgdb5nnY",
+        "Cx1Ex6MU0c0",
+        "HUb7VzkHcVQ",
+        "JoGjIRVY9t4",
+        "LFXKZWk76Bg",
+        "MPXCoTRToM4",
+        "Tj5AF_m3-4I",
+        "eFS5vxYlfY8",
+        "f6Ukgpag63w",
+        "gYgveD5B-V0",
+        "hFPn3WRE18w",
+        "habPb3tBBro",
+        "hqtkWqFITtM",
+        "l_4QL7g6jhI",
+        "libZUdRtrj4",
+        "mAFRIsw2geY",
+        "uBtwY7_Zzm8",
+        "w6XdCKjRMFw",
+        "zQDzpqs7K7Q"
+      ],
+      "validation_video_groups": [
+        "75qGla8fZNw",
+        "NB9lsn5xPsk",
+        "Whqws6PSgY0",
+        "vciPkp6Pqq0"
+      ],
+      "platt_scaling": {
+        "coefficient_on_logit_raw_probability": 0.8362371293251211,
+        "intercept": -0.2393186877312339,
+        "C": 1000000.0,
+        "solver": "lbfgs"
+      },
+      "isotonic_regression": {
+        "threshold_count": 16,
+        "x_thresholds": [
+          0.29161998434865405,
+          0.37013700222184487,
+          0.3711334149447658,
+          0.46684301137614276,
+          0.467949185164939,
+          0.5315184940306731,
+          0.5320985733196288,
+          0.5469785435905861,
+          0.5472195925660155,
+          0.5608546572684735,
+          0.5619466680691778,
+          0.6637588811100126,
+          0.6648130666301997,
+          0.7344774005126808,
+          0.743475116658785,
+          0.7661068356604679
+        ],
+        "y_thresholds": [
+          0.30434782608695654,
+          0.30434782608695654,
+          0.32258064516129037,
+          0.32258064516129037,
+          0.42028985507246375,
+          0.42028985507246375,
+          0.46153846153846156,
+          0.46153846153846156,
+          0.5,
+          0.5,
+          0.5977011494252874,
+          0.5977011494252874,
+          0.6363636363636364,
+          0.6363636363636364,
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "out_of_bounds": "clip"
+      }
+    },
+    {
+      "outer_fold": 5,
+      "training_samples": 310,
+      "validation_samples": 81,
+      "training_video_groups": [
+        "0drOTHHMwQk",
+        "5n7Jgdb5nnY",
+        "75qGla8fZNw",
+        "Cx1Ex6MU0c0",
+        "HUb7VzkHcVQ",
+        "JoGjIRVY9t4",
+        "MPXCoTRToM4",
+        "NB9lsn5xPsk",
+        "Tj5AF_m3-4I",
+        "Whqws6PSgY0",
+        "eFS5vxYlfY8",
+        "gYgveD5B-V0",
+        "hFPn3WRE18w",
+        "habPb3tBBro",
+        "hqtkWqFITtM",
+        "l_4QL7g6jhI",
+        "mAFRIsw2geY",
+        "vciPkp6Pqq0",
+        "w6XdCKjRMFw"
+      ],
+      "validation_video_groups": [
+        "LFXKZWk76Bg",
+        "f6Ukgpag63w",
+        "libZUdRtrj4",
+        "uBtwY7_Zzm8",
+        "zQDzpqs7K7Q"
+      ],
+      "platt_scaling": {
+        "coefficient_on_logit_raw_probability": 0.8414627016690858,
+        "intercept": -0.12799626729915867,
+        "C": 1000000.0,
+        "solver": "lbfgs"
+      },
+      "isotonic_regression": {
+        "threshold_count": 16,
+        "x_thresholds": [
+          0.2563651939828278,
+          0.31010196511053073,
+          0.3274905846442239,
+          0.44342681848368326,
+          0.44363943609297457,
+          0.4441998520071368,
+          0.4461078263500651,
+          0.48886059611566934,
+          0.4916058809552112,
+          0.4954445870248254,
+          0.4961908543363968,
+          0.5750267961507669,
+          0.575756174125371,
+          0.7049158437157322,
+          0.705552367765214,
+          0.7744752516731178
+        ],
+        "y_thresholds": [
+          0.25,
+          0.25,
+          0.3103448275862069,
+          0.3103448275862069,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.46153846153846156,
+          0.46153846153846156,
+          0.5,
+          0.5,
+          0.5432098765432098,
+          0.5432098765432098,
+          0.5897435897435898,
+          0.5897435897435898,
+          0.7,
+          0.7
+        ],
+        "out_of_bounds": "clip"
+      }
+    }
+  ],
+  "reproducibility": {
+    "random_state": 42,
+    "bootstrap_replicates": 2000,
+    "calibration_bins": 10,
+    "probability_clipping_epsilon": 1e-06,
+    "python_version": "3.11.17",
+    "platform": "Windows-10-10.0.26320-SP0",
+    "numpy_version": "1.26.4",
+    "scikit_learn_version": "1.9.1",
+    "matplotlib_version": "3.11.1"
+  },
+  "artifacts": {
+    "oof_predictions": "oof_predictions.csv",
+    "calibration_fit_predictions": "calibration_fit_predictions.csv",
+    "reliability_diagram": "reliability_diagram.png",
+    "metrics": "metrics.json"
+  },
+  "interpretation_cautions": [
+    "Only 24 independent source-video groups are available; confidence intervals may be unstable.",
+    "Platt scaling is the prespecified primary calibrator; isotonic regression is exploratory.",
+    "A calibration improvement does not by itself demonstrate improved humor classification performance.",
+    "The current evaluation is an internal grouped cross-validation experiment, not external validation."
+  ]
+}

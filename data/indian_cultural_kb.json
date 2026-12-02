@@ -1,0 +1,126 @@
+{
+  "kb_version": "1.0",
+  "domain": "Indian & South Asian Cultural Humor, Slang, Idioms & Memes",
+  "entries": [
+    {
+      "id": "kb_001",
+      "term": "Sharma ji ka beta",
+      "category": "Middle-Class & Academic Humor",
+      "explanation": "The mythical 'Sharma Ji's son' who always scores 99% and excels at everything, used as a humorous parental comparison archetype."
+    },
+    {
+      "id": "kb_002",
+      "term": "Engineering student struggling with arrears",
+      "category": "Academic Humor",
+      "explanation": "Classic trope of engineering students taking 4 years of degree in 6 years with multiple backlogs/arrears."
+    },
+    {
+      "id": "kb_003",
+      "term": "Jugaad",
+      "category": "Cultural Slang & Ingenuity",
+      "explanation": "A flexible, makeshift hack or workaround to solve problems using minimal resources."
+    },
+    {
+      "id": "kb_004",
+      "term": "Chai and Sutta",
+      "category": "Campus & Corporate Culture",
+      "explanation": "Tea and cigarette break ritual where deep philosophical discussions and gossip happen."
+    },
+    {
+      "id": "kb_005",
+      "term": "Rishtey mein toh hum tumhare baap lagte hain",
+      "category": "Bollywood Reference",
+      "explanation": "Iconic Amitabh Bachchan dialogue from Shahenshah, frequently parodied in comedic sketches."
+    },
+    {
+      "id": "kb_006",
+      "term": "Mogambo khush hua",
+      "category": "Bollywood Reference",
+      "explanation": "Legendary villain dialogue from Mr. India expressing sinister satisfaction or joy."
+    },
+    {
+      "id": "kb_007",
+      "term": "Kitne aadmi the?",
+      "category": "Bollywood Reference",
+      "explanation": "Sholay dialogue asking 'How many men were there?', often used in humorous interrogations."
+    },
+    {
+      "id": "kb_008",
+      "term": "Engineering vs Medical pressure",
+      "category": "Middle-Class Family Humor",
+      "explanation": "The intense societal expectation in Indian middle-class households to become either an engineer or a doctor."
+    },
+    {
+      "id": "kb_009",
+      "term": "Tu nahi sudhrega",
+      "category": "Colloquial Phrase",
+      "explanation": "'You will never change', said affectionately or exasperatedly to a mischievous friend."
+    },
+    {
+      "id": "kb_010",
+      "term": "Bade log, bade log",
+      "category": "Sarcastic Slang",
+      "explanation": "Sarcastic remark made when someone spends money or shows off minor luxury ('Big people')."
+    },
+    {
+      "id": "kb_011",
+      "term": "Bhai bhai",
+      "category": "Slang",
+      "explanation": "Brother-brother expression of solidarity or mutual goof-up."
+    },
+    {
+      "id": "kb_012",
+      "term": "Weekend plans vs Reality",
+      "category": "Corporate Humor",
+      "explanation": "Planning an adventurous weekend and ending up sleeping 14 hours and watching Netflix."
+    },
+    {
+      "id": "kb_013",
+      "term": "Mom making extra food",
+      "category": "Household Humor",
+      "explanation": "Indian mothers never believing you've eaten enough and forcing another 4 rotis on your plate."
+    },
+    {
+      "id": "kb_014",
+      "term": "Log kya kahenge",
+      "category": "Societal Pressure",
+      "explanation": "The omnipresent societal anxiety of 'What will people say?', prime fodder for stand-up comedy."
+    },
+    {
+      "id": "kb_015",
+      "term": "Free ka gyan",
+      "category": "Colloquial Sarcasm",
+      "explanation": "Unsolicited advice given by relatives or neighbors who know nothing about your career."
+    },
+    {
+      "id": "kb_016",
+      "term": "Daal mein kuch kala hai",
+      "category": "Idiom",
+      "explanation": "'Something is fishy in the lentils', meaning suspicion or hidden motives."
+    },
+    {
+      "id": "kb_017",
+      "term": "90s kids nostalgia",
+      "category": "Pop Culture",
+      "explanation": "Humorous comparison of 90s childhood (outdoor cricket, Shaktimaan) with modern iPad kids."
+    },
+    {
+      "id": "kb_018",
+      "term": "Padosi aunty gossip",
+      "category": "Neighborhood Trope",
+      "explanation": "The neighborhood aunties whose primary hobby is intelligence gathering on everyone's marks and marriages."
+    },
+    {
+      "id": "kb_019",
+      "term": "Engineering viva panic",
+      "category": "College Humor",
+      "explanation": "Sweating profusely while external examiner asks random questions about a circuit you never built."
+    },
+    {
+      "id": "kb_020",
+      "term": "Aukat",
+      "category": "Slang",
+      "explanation": "Socioeconomic standing or capability, frequently used in hyperbolic or boastful comedic banter."
+    }
+  ]
+}

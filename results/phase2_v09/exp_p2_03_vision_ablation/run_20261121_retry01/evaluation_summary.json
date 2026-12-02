@@ -1,0 +1,450 @@
+{
+  "experiment": "EXP-P2-03 Vision Encoder Ablation",
+  "pre_registered_primary_aggregation": "mean",
+  "pre_registered_primary_metric": "macro_f1",
+  "multiple_testing_control": {
+    "method": "Holm-Bonferroni step-down correction",
+    "family_size": 3,
+    "evaluated_family_comparisons": [
+      "vit_mean",
+      "siglip_mean",
+      "dinov2_mean"
+    ],
+    "locked_family_spec": [
+      "1. ViT-base (mean) vs. Handcrafted baseline",
+      "2. SigLIP-base (mean) vs. Handcrafted baseline",
+      "3. DINOv2-small (mean) vs. Handcrafted baseline"
+    ],
+    "family_alpha": 0.05,
+    "test_type": "approximate_null_centered_bootstrap",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 42,
+    "correction_results": {
+      "dinov2_mean": {
+        "rank": 1,
+        "unadjusted_p": 0.12843578210894552,
+        "adjusted_p": 0.38530734632683655,
+        "alpha_threshold": 0.016666666666666666,
+        "significant_after_correction": false
+      },
+      "siglip_mean": {
+        "rank": 2,
+        "unadjusted_p": 0.6916541729135433,
+        "adjusted_p": 1.0,
+        "alpha_threshold": 0.025,
+        "significant_after_correction": false
+      },
+      "vit_mean": {
+        "rank": 3,
+        "unadjusted_p": 0.8270864567716142,
+        "adjusted_p": 1.0,
+        "alpha_threshold": 0.05,
+        "significant_after_correction": false
+      }
+    },
+    "decision_rule": "A candidate encoder is declared statistically superior to the handcrafted baseline if and only if its Holm-adjusted bootstrap p-value <= 0.05 and its 95% paired cluster bootstrap CI strictly excludes zero."
+  },
+  "exploratory_aggregations": [
+    "diff",
+    "concat"
+  ],
+  "results": {
+    "handcrafted": {
+      "metrics": {
+        "1": {
+          "macro_f1": 0.4305555555555556,
+          "accuracy": 0.43902439024390244,
+          "roc_auc": 0.4407894736842105,
+          "brier": 0.316343607556726,
+          "log_loss": 0.8937513602050794,
+          "C": 1.0
+        },
+        "2": {
+          "macro_f1": 0.5989974937343359,
+          "accuracy": 0.6,
+          "roc_auc": 0.6712759270898806,
+          "brier": 0.24488603062078224,
+          "log_loss": 0.6829119399094093,
+          "C": 0.001
+        },
+        "3": {
+          "macro_f1": 0.5240188894316886,
+          "accuracy": 0.5316455696202531,
+          "roc_auc": 0.5076923076923077,
+          "brier": 0.2517879045692568,
+          "log_loss": 0.6967464119697169,
+          "C": 0.001
+        },
+        "4": {
+          "macro_f1": 0.4201680672268907,
+          "accuracy": 0.42028985507246375,
+          "roc_auc": 0.37457912457912457,
+          "brier": 0.29084956136163415,
+          "log_loss": 0.8213744193856037,
+          "C": 1.0
+        },
+        "5": {
+          "macro_f1": 0.47824037706205813,
+          "accuracy": 0.49382716049382713,
+          "roc_auc": 0.4232258064516129,
+          "brier": 0.32241245333453217,
+          "log_loss": 0.9895722908302591,
+          "C": 10.0
+        }
+      },
+      "oof_path": "results\\phase2_v09\\exp_p2_03_vision_ablation\\run_20261121_retry01\\handcrafted_oof.csv",
+      "overall_macro_f1": 0.49777183600713015,
+      "overall_roc_auc": 0.45649309581532616
+    },
+    "vit_mean": {
+      "metrics": {
+        "1": {
+          "macro_f1": 0.5110316040548598,
+          "accuracy": 0.5121951219512195,
+          "roc_auc": 0.5083732057416268,
+          "brier": 0.2569946399631982,
+          "log_loss": 0.7076280615988093,
+          "C": 0.001
+        },
+        "2": {
+          "macro_f1": 0.5202020202020202,
+          "accuracy": 0.525,
+          "roc_auc": 0.5091137649277184,
+          "brier": 0.2756462818214966,
+          "log_loss": 0.7634737699174428,
+          "C": 0.01
+        },
+        "3": {
+          "macro_f1": 0.48366013071895425,
+          "accuracy": 0.4936708860759494,
+          "roc_auc": 0.4448717948717949,
+          "brier": 0.2638527600995198,
+          "log_loss": 0.7214858971945151,
+          "C": 0.001
+        },
+        "4": {
+          "macro_f1": 0.5651260504201681,
+          "accuracy": 0.5652173913043478,
+          "roc_auc": 0.59006734006734,
+          "brier": 0.2448967324420845,
+          "log_loss": 0.6825442143156569,
+          "C": 0.001
+        },
+        "5": {
+          "macro_f1": 0.4535132466677637,
+          "accuracy": 0.49382716049382713,
+          "roc_auc": 0.43483870967741933,
+          "brier": 0.25649142628108035,
+          "log_loss": 0.707467739314122,
+          "C": 0.001
+        }
+      },
+      "oof_path": "results\\phase2_v09\\exp_p2_03_vision_ablation\\run_20261121_retry01\\vit_mean_oof.csv",
+      "overall_macro_f1": 0.5098398169336384,
+      "overall_roc_auc": 0.5019763887424897,
+      "bootstrap_comparison": {
+        "macro_f1": {
+          "observed_delta": 0.012067980926508293,
+          "mean_delta": 0.009850557619792937,
+          "ci_95": [
+            -0.10294576315479795,
+            0.11628796536749565
+          ],
+          "proportion_delta_gt_zero": 0.581,
+          "unadjusted_bootstrap_p": 0.8270864567716142,
+          "test_type": "approximate_null_centered_bootstrap",
+          "b_replicates": 2000
+        },
+        "roc_auc": {
+          "observed_delta": 0.04548329292716358,
+          "mean_delta": 0.04291257030892537,
+          "ci_95": [
+            -0.09968736237093234,
+            0.1782434915130473
+          ],
+          "proportion_delta_gt_zero": 0.72
+        }
+      }
+    },
+    "vit_diff": {
+      "metrics": {
+        "1": {
+          "macro_f1": 0.5487133720065447,
+          "accuracy": 0.5487804878048781,
+          "roc_auc": 0.5394736842105263,
+          "brier": 0.3219557315397343,
+          "log_loss": 1.061828113099528,
+          "C": 0.1
+        },
+        "2": {
+          "macro_f1": 0.5843174303259329,
+          "accuracy": 0.5875,
+          "roc_auc": 0.5675675675675675,
+          "brier": 0.24961597542428499,
+          "log_loss": 0.6926458553642394,
+          "C": 0.001
+        },
+        "3": {
+          "macro_f1": 0.5151808785529716,
+          "accuracy": 0.5189873417721519,
+          "roc_auc": 0.45833333333333337,
+          "brier": 0.37276124247847414,
+          "log_loss": 1.2519737790768013,
+          "C": 0.1
+        },
+        "4": {
+          "macro_f1": 0.4136851520572451,
+          "accuracy": 0.4492753623188406,
+          "roc_auc": 0.5117845117845118,
+          "brier": 0.25720853083533907,
+          "log_loss": 0.7079713387322351,
+          "C": 0.001
+        },
+        "5": {
+          "macro_f1": 0.4180451127819549,
+          "accuracy": 0.4691358024691358,
+          "roc_auc": 0.43032258064516127,
+          "brier": 0.2993729627005962,
+          "log_loss": 0.810125572305866,
+          "C": 0.01
+        }
+      },
+      "oof_path": "results\\phase2_v09\\exp_p2_03_vision_ablation\\run_20261121_retry01\\vit_diff_oof.csv",
+      "overall_macro_f1": 0.5065010517880397,
+      "overall_roc_auc": 0.49538842626752394,
+      "bootstrap_comparison": {
+        "macro_f1": {
+          "observed_delta": 0.008729215780909572,
+          "mean_delta": 0.010189178158676813,
+          "ci_95": [
+            -0.06630515310622626,
+            0.08524466876309844
+          ],
+          "proportion_delta_gt_zero": 0.6095,
+          "unadjusted_bootstrap_p": 0.8220889555222389,
+          "test_type": "approximate_null_centered_bootstrap",
+          "b_replicates": 2000
+        },
+        "roc_auc": {
+          "observed_delta": 0.038895330452197785,
+          "mean_delta": 0.038900966215077624,
+          "ci_95": [
+            -0.05742356271776993,
+            0.13197916963903525
+          ],
+          "proportion_delta_gt_zero": 0.781
+        }
+      }
+    },
+    "vit_concat": {
+      "metrics": {
+        "1": {
+          "macro_f1": 0.5237527922561429,
+          "accuracy": 0.524390243902439,
+          "roc_auc": 0.5113636363636365,
+          "brier": 0.25957283007224274,
+          "log_loss": 0.7132447795836172,
+          "C": 0.001
+        },
+        "2": {
+          "macro_f1": 0.5540691192865106,
+          "accuracy": 0.5625,
+          "roc_auc": 0.562539283469516,
+          "brier": 0.33272529813547713,
+          "log_loss": 1.1455715713978398,
+          "C": 0.1
+        },
+        "3": {
+          "macro_f1": 0.47957839262187085,
+          "accuracy": 0.4936708860759494,
+          "roc_auc": 0.46923076923076923,
+          "brier": 0.2682513476226732,
+          "log_loss": 0.731051572618725,
+          "C": 0.001
+        },
+        "4": {
+          "macro_f1": 0.5651260504201681,
+          "accuracy": 0.5652173913043478,
+          "roc_auc": 0.6085858585858585,
+          "brier": 0.24174617393237433,
+          "log_loss": 0.6762276761709737,
+          "C": 0.001
+        },
+        "5": {
+          "macro_f1": 0.4732751784298176,
+          "accuracy": 0.49382716049382713,
+          "roc_auc": 0.4587096774193548,
+          "brier": 0.25995438236707497,
+          "log_loss": 0.7156078319075747,
+          "C": 0.001
+        }
+      },
+      "oof_path": "results\\phase2_v09\\exp_p2_03_vision_ablation\\run_20261121_retry01\\vit_concat_oof.csv",
+      "overall_macro_f1": 0.5207857166517605,
+      "overall_roc_auc": 0.5270897016970592,
+      "bootstrap_comparison": {
+        "macro_f1": {
+          "observed_delta": 0.02301388064463039,
+          "mean_delta": 0.021892805570594302,
+          "ci_95": [
+            -0.08945073352953888,
+            0.12335414054983647
+          ],
+          "proportion_delta_gt_zero": 0.658,
+          "unadjusted_bootstrap_p": 0.672663668165917,
+          "test_type": "approximate_null_centered_bootstrap",
+          "b_replicates": 2000
+        },
+        "roc_auc": {
+          "observed_delta": 0.070596605881733,
+          "mean_delta": 0.06824232760270409,
+          "ci_95": [
+            -0.045905686742643254,
+            0.17890066828670287
+          ],
+          "proportion_delta_gt_zero": 0.8775
+        }
+      }
+    },
+    "siglip_mean": {
+      "metrics": {
+        "1": {
+          "macro_f1": 0.5365853658536586,
+          "accuracy": 0.5365853658536586,
+          "roc_auc": 0.5257177033492823,
+          "brier": 0.25527709411574967,
+          "log_loss": 0.7040442950668505,
+          "C": 0.001
+        },
+        "2": {
+          "macro_f1": 0.4617430762009075,
+          "accuracy": 0.4625,
+          "roc_auc": 0.4072910119421747,
+          "brier": 0.49593597150698654,
+          "log_loss": 4.594991339275843,
+          "C": 10.0
+        },
+        "3": {
+          "macro_f1": 0.4553471220137887,
+          "accuracy": 0.45569620253164556,
+          "roc_auc": 0.458974358974359,
+          "brier": 0.26667108750100826,
+          "log_loss": 0.7284445315426525,
+          "C": 0.001
+        },
+        "4": {
+          "macro_f1": 0.5114782235571765,
+          "accuracy": 0.5217391304347826,
+          "roc_auc": 0.4537037037037037,
+          "brier": 0.3713872125554138,
+          "log_loss": 1.2027191020387962,
+          "C": 0.1
+        },
+        "5": {
+          "macro_f1": 0.5465053277948347,
+          "accuracy": 0.6172839506172839,
+          "roc_auc": 0.5283870967741936,
+          "brier": 0.2580666347052799,
+          "log_loss": 0.7332160816517408,
+          "C": 0.01
+        }
+      },
+      "oof_path": "results\\phase2_v09\\exp_p2_03_vision_ablation\\run_20261121_retry01\\siglip_mean_oof.csv",
+      "overall_macro_f1": 0.5168778589831221,
+      "overall_roc_auc": 0.5002635184989985,
+      "bootstrap_comparison": {
+        "macro_f1": {
+          "observed_delta": 0.019106022975991954,
+          "mean_delta": 0.018830363055844644,
+          "ci_95": [
+            -0.07913859011323292,
+            0.11302687114226954
+          ],
+          "proportion_delta_gt_zero": 0.6625,
+          "unadjusted_bootstrap_p": 0.6916541729135433,
+          "test_type": "approximate_null_centered_bootstrap",
+          "b_replicates": 2000
+        },
+        "roc_auc": {
+          "observed_delta": 0.04377042268367237,
+          "mean_delta": 0.042658348026027026,
+          "ci_95": [
+            -0.07686728616227452,
+            0.1598903716655296
+          ],
+          "proportion_delta_gt_zero": 0.7425
+        }
+      }
+    },
+    "dinov2_mean": {
+      "metrics": {
+        "1": {
+          "macro_f1": 0.5725986597170514,
+          "accuracy": 0.573170731707317,
+          "roc_auc": 0.5909090909090908,
+          "brier": 0.24533140215945284,
+          "log_loss": 0.6837082586701365,
+          "C": 0.001
+        },
+        "2": {
+          "macro_f1": 0.6374433505235193,
+          "accuracy": 0.6375,
+          "roc_auc": 0.6184789440603394,
+          "brier": 0.29180554661041536,
+          "log_loss": 0.9049413157876136,
+          "C": 0.1
+        },
+        "3": {
+          "macro_f1": 0.5316205533596838,
+          "accuracy": 0.5443037974683544,
+          "roc_auc": 0.5653846153846154,
+          "brier": 0.2463791712051194,
+          "log_loss": 0.6857854187681585,
+          "C": 0.001
+        },
+        "4": {
+          "macro_f1": 0.5629222972972974,
+          "accuracy": 0.5652173913043478,
+          "roc_auc": 0.6026936026936027,
+          "brier": 0.24330475084484326,
+          "log_loss": 0.679573926328543,
+          "C": 0.001
+        },
+        "5": {
+          "macro_f1": 0.44596443228454175,
+          "accuracy": 0.5679012345679012,
+          "roc_auc": 0.43806451612903224,
+          "brier": 0.2480659297536746,
+          "log_loss": 0.6894409082236703,
+          "C": 0.001
+        }
+      },
+      "oof_path": "results\\phase2_v09\\exp_p2_03_vision_ablation\\run_20261121_retry01\\dinov2_mean_oof.csv",
+      "overall_macro_f1": 0.5709896861970595,
+      "overall_roc_auc": 0.5805312532939813,
+      "bootstrap_comparison": {
+        "macro_f1": {
+          "observed_delta": 0.07321785018992932,
+          "mean_delta": 0.07161896289764064,
+          "ci_95": [
+            -0.029168618510775797,
+            0.16343915372205173
+          ],
+          "proportion_delta_gt_zero": 0.926,
+          "unadjusted_bootstrap_p": 0.12843578210894552,
+          "test_type": "approximate_null_centered_bootstrap",
+          "b_replicates": 2000
+        },
+        "roc_auc": {
+          "observed_delta": 0.1240381574786551,
+          "mean_delta": 0.12140969751701462,
+          "ci_95": [
+            0.019655668349694625,
+            0.21752452141036424
+          ],
+          "proportion_delta_gt_zero": 0.9865
+        }
+      }
+    }
+  }
+}

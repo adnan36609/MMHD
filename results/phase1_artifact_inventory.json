@@ -1,0 +1,641 @@
+[
+  {
+    "path": "readme.md",
+    "category": "Documentation",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 20525,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "MMHD_TECHNICAL_HANDOFF.md",
+    "category": "Documentation",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 21946,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "docs/research_results.md",
+    "category": "Documentation",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 8685,
+    "role": "Reference",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "requirements.txt",
+    "category": "Configuration",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 131,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "cpu_environment.yml",
+    "category": "Configuration",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 37600,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": ".gitignore",
+    "category": "Configuration",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 1286,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "urls.txt",
+    "category": "Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 324,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "batches/batch_01_standup.txt",
+    "category": "Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 471,
+    "role": "Reference",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "batches/batch_02_sketches.txt",
+    "category": "Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 412,
+    "role": "Reference",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "validate_dataset.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 19724,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "benchmark_cpu.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 4996,
+    "role": "Verification",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/candidate.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 4019,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/download.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 6693,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/extract.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 29075,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/pipeline.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 1838,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/segment.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 3067,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/mmhd_dashboard.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 60796,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/train_text_baseline_540.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 15037,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/train_audio_baseline_540.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 17141,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/compare_multimodal_540.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 20764,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/compare_late_fusion_540.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 7029,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/compare_five_streams_540.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 22322,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/compare_minilm_text_540.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 15326,
+    "role": "Exploratory",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/compare_cross_frame_vit_540.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 9935,
+    "role": "Exploratory",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/train_cross_modal_attention_391.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 24111,
+    "role": "Exploratory",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/predict_full_corpus_humor.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 12899,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/explain_full_corpus_humor.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 16550,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/identify_humor_targets.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 11961,
+    "role": "Exploratory",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "src/enrich_structured_output_with_context.py",
+    "category": "Code",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 4734,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "annotations/annotation_app.py",
+    "category": "Annotation Tool",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 4621,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "annotations/pilot/ANNOTATION_GUIDELINES.md",
+    "category": "Annotation Guideline",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 3797,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "annotations/pilot/pilot_samples.json",
+    "category": "Annotation Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 191303,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "annotations/pilot/pilot_annotations_second_completed.json",
+    "category": "Annotation Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 21125,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "annotations/round2_300/annotation_batch_300.csv",
+    "category": "Annotation Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 60430,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "annotations/round2_300/second_annotator_100.csv",
+    "category": "Annotation Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 20500,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "annotations/round2_returns/primary_annotator_300.csv",
+    "category": "Annotation Return",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 72441,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "annotations/round2_returns/independent_annotator_100.csv",
+    "category": "Annotation Return",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 24465,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "annotations/round2_returns/adjudication_required.csv",
+    "category": "Annotation Adjudication",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 9388,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "annotations/round2_returns/adjudication_completed.csv",
+    "category": "Annotation Adjudication",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 11174,
+    "role": "Essential",
+    "provenance": "Manually maintained"
+  },
+  {
+    "path": "annotations/round2_returns/round2_annotations_300_final.csv",
+    "category": "Annotation Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 94740,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "annotations/expanded_540/annotations_540.json",
+    "category": "Annotation Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 54986,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "annotations/expanded_540/samples_540.json",
+    "category": "Annotation Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 436335,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "annotations/master_humor_annotations_540.csv",
+    "category": "Annotation Dataset",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 140836,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/dataset_validation.log",
+    "category": "Verification Log",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 6106,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/modality_examples.csv",
+    "category": "Dataset",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 754417,
+    "role": "Essential",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/text_baseline/model.joblib",
+    "category": "Trained Model",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 184852,
+    "role": "Inference Dependency",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/audio_baseline/model.joblib",
+    "category": "Trained Model",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 1825,
+    "role": "Inference Dependency",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/multimodal_comparison/models/text_audio.joblib",
+    "category": "Trained Model",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 185649,
+    "role": "Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/late_fusion/metrics.json",
+    "category": "Benchmark Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 3114,
+    "role": "Baseline Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/late_fusion/oof_predictions.csv",
+    "category": "OOF Prediction",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 36821,
+    "role": "Baseline Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/late_fusion/bootstrap_comparison.json",
+    "category": "Statistical Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 1074,
+    "role": "Baseline Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/five_stream_comparison/metrics.json",
+    "category": "Benchmark Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 21802,
+    "role": "Ablation Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/five_stream_comparison/oof_predictions.csv",
+    "category": "OOF Prediction",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 137953,
+    "role": "Ablation Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/model_comparison_391/metrics.json",
+    "category": "Benchmark Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 1821,
+    "role": "Comparative Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/semantic_text_comparison/metrics.json",
+    "category": "Benchmark Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 6078,
+    "role": "Exploratory Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/semi_supervised_minilm/metrics.json",
+    "category": "Benchmark Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 6837,
+    "role": "Exploratory Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/cross_frame_vit/metrics.json",
+    "category": "Benchmark Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 2365,
+    "role": "Exploratory Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/visual_late_fusion/metrics.json",
+    "category": "Benchmark Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 1830,
+    "role": "Exploratory Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/cross_modal_reasoning/metrics.json",
+    "category": "Benchmark Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 3858,
+    "role": "Exploratory Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/cross_modal_reasoning/oof_predictions.csv",
+    "category": "OOF Prediction",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 42055,
+    "role": "Exploratory Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/ocr_debranding/metrics.json",
+    "category": "Benchmark Metric",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 10546,
+    "role": "Exploratory Reference",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/full_corpus/humor_predictions.csv",
+    "category": "Corpus Inference",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 2933279,
+    "role": "Inference Output",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/full_corpus/humor_predictions_summary.json",
+    "category": "Inference Summary",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 1090,
+    "role": "Inference Output",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/full_corpus/humor_structured_output.csv",
+    "category": "Corpus Inference",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 26925947,
+    "role": "Inference Output",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/full_corpus/humor_structured_output_summary.json",
+    "category": "Inference Summary",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 875,
+    "role": "Inference Output",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/full_corpus/humor_explanations.csv",
+    "category": "Corpus Inference",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 12192509,
+    "role": "Inference Output",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/full_corpus/humor_explanations_summary.json",
+    "category": "Inference Summary",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 567,
+    "role": "Inference Output",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/full_corpus/humor_context_enriched.csv",
+    "category": "Corpus Inference",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 28905793,
+    "role": "Inference Output",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/full_corpus/humor_context_enriched_summary.json",
+    "category": "Inference Summary",
+    "tracked_by_git": true,
+    "exists_locally": true,
+    "size_bytes": 682,
+    "role": "Inference Output",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/cross_modal_reasoning/text_token_embeddings.npz",
+    "category": "Feature Cache",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 16001515,
+    "role": "Exploratory Cache",
+    "provenance": "Generated"
+  },
+  {
+    "path": "results/expanded_540/vit_keyframe_embeddings/embeddings.csv",
+    "category": "Feature Cache",
+    "tracked_by_git": false,
+    "exists_locally": true,
+    "size_bytes": 16634040,
+    "role": "Exploratory Cache",
+    "provenance": "Generated"
+  }
+]
