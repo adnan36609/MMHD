@@ -169,15 +169,83 @@ All 95% confidence intervals span zero. Platt scaling showed marginally better p
 
 ---
 
+### Experiment EXP-P2-03: Controlled Vision Encoder Ablation (HISTORICAL – Pre‑evaluation)
+- **Status:** IN PROGRESS (Feature extraction and independent artifact validation complete; nested cross-validation evaluation pending).
+- **Date Updated:** 21 November 2026
+- **Scripts:**
+  - `src/extract_vision_embeddings_p2.py` (feature extraction entrypoint)
+  - `src/evaluate_vision_ablation_p2.py` (5-fold GroupKFold evaluation with Holm-Bonferroni correction; not yet executed)
+- **Artifacts:**
+  - `results/phase2_v09/exp_p2_03_vision_ablation/siglip_mean_embeddings.csv` (complete, validated)
+- **Model Checkpoint:** `google/siglip-base-patch16-224` (downloaded and cached; 768-dim pooled representations).
+- **Dataset Subset:** 391 complete-case annotated samples from 24 source videos (179 humorous, 212 non-humorous). Exact 1:1 match with reference cohort `results/expanded_540/late_fusion/oof_predictions.csv`.
+- **Extraction Specification:** Two keyframes per sample. Image-only pooling via `model.get_image_features(**inputs).pooler_output`. Temporal aggregation: mean pooling ($\frac{\text{embedding\_0} + \text{embedding\_1}}{2.0}$).
+- **Validation Findings (Independent Validation Passed All 8 Checks):**
+  1. Record count: Exactly 391 rows.
+  2. Sample ID uniqueness: 391 unique sample IDs (0 duplicates).
+  3. Reference cohort alignment: 100% exact set match and exact sequential order match with reference cohort.
+  4. Embedding dimension: Exactly 768 dimensions across all frames (`embedding_0`, `embedding_1`) and aggregated vectors (`embedding`).
+  5. Numerical integrity: 0 non-finite values (no NaN, Inf, or -Inf) across all 900,864 float values evaluated.
+  6. Schema completeness: All required columns (`sample_id`, `video_id`, `embedding_0`, `embedding_1`, `embedding`) present with 0 nulls.
+  7. Video ID alignment: 391/391 `video_id` mappings match reference cohort exactly (0 mismatches).
+  8. Aggregation check: Mean aggregation verified within $10^{-5}$ floating-point tolerance across all 391 samples.
+- **Unit Test Coverage:** 30 repository tests passing (including dedicated `tests/test_vision_ablation_p2.py` and `tests/test_siglip_inference.py`).
+- **Methodological & Implementation Audit Corrections (Preparation Work):**
+  - Evaluator updated to use an **approximate null-centred paired cluster bootstrap test** ($B=2,000$, seed 42), centering bootstrap errors under $H_0: \Delta=0$ via $\text{centered\_error} = \Delta^* - \hat{\Delta}$.
+  - Pairing integrity assertions enforced before resampling (exact sample ID and video ID match, 0 duplicates, exactly 391 samples).
+  - Holm-Bonferroni step-down procedure corrected to enforce the stopping rule via monotonic adjusted $p$-values and cumulative rejection gating.
+  - Primary comparison family locked to $m=3$: {ViT-base (768-dim), SigLIP-base (768-dim), DINOv2-small (384-dim)} vs. Handcrafted baseline (24-dim) using mean temporal aggregation and Macro F1 metric ($\alpha=0.05$). Enforces native representation dimensions with zero padding, truncation, or projection.
+  - Default handcrafted features path aligned to `results/phase2_v09/exp_p2_03_vision_ablation/handcrafted.csv`.
+  - Test suite expanded with 10 dedicated tests covering fold disjointness, cluster multiplicity preservation, bootstrap determinism, integrity rejection, and Holm boundary stopping behavior.
+- **Epistemic Note & Boundary:** Nested 5-fold `GroupKFold` evaluation has **not** been executed. No performance numbers, model superiority, or improvement claims are made. Handcrafted baseline, DINOv2, and ViT comparisons, secondary aggregations (diff/concat), and hypothesis testing remain pending. This work constitutes methodological preparation and evaluation hardening only.
+
+---
+
 ## 4. Phase-II Experiment Register
 
 | Run ID | Target Milestone | Objective & Hypothesis | Evaluation Protocol | Status |
 |---|---|---|---|:---:|
 | **EXP-P2-01** | Milestone 1 | Nested Source-Video Platt Scaling & Isotonic Calibration of Text+Audio Late Fusion | 5-fold outer / 5-fold inner GroupKFold; inner OOF calibration; ECE, Brier, Log Loss; 2,000-replicate cluster bootstrap | **COMPLETED** (inconclusive — retain raw probabilities) |
 | **EXP-P2-02** | Milestone 1 | Nested Source-Video Platt Scaling & Isotonic Calibration of Audio-Only Baseline | 5-fold outer / 5-fold inner GroupKFold; inner OOF calibration; ECE, Brier, Log Loss; 2,000-replicate cluster bootstrap | **COMPLETED** (inconclusive — retain raw probabilities) |
-| **EXP-P2-03** | Milestone 2 | Controlled Vision Encoder Ablation: Color Stats vs. SigLIP / DINOv2 | 391 complete-case 5-fold GroupKFold with cluster bootstrap CI | Pending |
+| **EXP-P2-03** | Milestone 2 | Controlled Vision Encoder Ablation: Color Stats vs. SigLIP / DINOv2 / ViT | 391 complete-case 5-fold GroupKFold; mean pooling primary (Macro F1) with Holm-Bonferroni correction over {ViT, SigLIP, DINOv2} vs handcrafted baseline; 2,000-replicate cluster bootstrap CI | **IN PROGRESS** (SigLIP mean extraction & validation complete; evaluation pending) |
 | **EXP-P2-04** | Milestone 3 | Gated Multimodal Alignment (GMU) vs. Fixed 50:50 Late Fusion | 343 complete-case 5-stream GroupKFold with modal dropout | Pending |
 | **EXP-P2-05** | Milestone 4 | Multi-speaker & Dialogue Continuity Diagnostic | Audit of 540 scenes for speaker turns and listener reaction availability | Pending |
 | **EXP-P2-06** | Milestone 5 | Grounded Rationale Generation & Extractive Target Evaluation | Precision/recall against verified target subset; non-causal evaluation | Pending |
 | **EXP-P2-07** | Milestone 6 | External Benchmark Transfer Evaluation on UR-FUNNY | Cross-dataset zero-shot and fine-tuned transfer | Pending |
 | **EXP-P2-08** | Milestone 2 | Controlled Audio Encoder Ablation: 13 Acoustic Features vs. Pretrained WavLM | 391 complete-case 5-fold GroupKFold with cluster bootstrap CI | Pending |
+
+### Experiment EXP-P2-03: Controlled Vision Encoder Ablation (COMPLETED)
+
+- **Date Completed:** 21 November 2026
+- **Scripts:**
+  - `src/extract_vision_embeddings_p2.py` (feature extraction entrypoint)
+  - `src/evaluate_vision_ablation_p2.py` (5‑fold GroupKFold evaluation with Holm‑Bonferroni correction)
+- **Artifacts:**
+  - `results/phase2_v09/exp_p2_03_vision_ablation/handcrafted_oof.csv`
+  - `results/phase2_v09/exp_p2_03_vision_ablation/vit_mean_oof.csv`
+  - `results/phase2_v09/exp_p2_03_vision_ablation/siglip_mean_oof.csv`
+  - `results/phase2_v09/exp_p2_03_vision_ablation/dinov2_mean_oof.csv`
+  - `results/phase2_v09/exp_p2_03_vision_ablation/vit_diff_oof.csv`
+  - `results/phase2_v09/exp_p2_03_vision_ablation/vit_concat_oof.csv`
+  - `results/phase2_v09/exp_p2_03_vision_ablation/evaluation_summary.json`
+- **Model Checkpoints:** `google/siglip-base-patch16-224`, `facebook/dinov2-small`, `google/vit-base-patch16-224-in21k`
+- **Cohort:** 391 complete‑case samples (179 humorous, 212 non‑humorous) from 24 source videos.
+- **Primary Metric:** Macro F1 (mean temporal aggregation).
+- **Statistical Protocol:** Nested 5‑fold GroupKFold evaluation, 2,000‑replicate paired cluster bootstrap (seed 42), Holm‑Bonferroni correction (α = 0.05) across three primary comparisons.
+
+#### Results Summary
+| Representation | Dimensions | Fold Macro F1 mean ± SD | Pooled OOF Macro F1 | Pooled OOF ROC‑AUC |
+|---|---:|---:|---:|---:|
+| Handcrafted | 24 | 0.490396 ± 0.073460 | 0.497772 | 0.456493 |
+| ViT mean | 768 | 0.506707 ± 0.041756 | 0.509840 | 0.501976 |
+| SigLIP mean | 768 | 0.502332 ± 0.042022 | 0.516878 | 0.500264 |
+| DINOv2 mean | 384 | 0.550110 ± 0.069795 | 0.570990 | 0.580531 |
+
+**Statistical Comparisons vs. Handcrafted (Holm‑adjusted):**
+- ViT mean: Δ = +0.012068, 95 % CI = [-0.102946, 0.116288], raw p = 0.827087, Holm p = 1.000 → not significant.
+- SigLIP mean: Δ = +0.019106, 95 % CI = [-0.079139, 0.113027], raw p = 0.691654, Holm p = 1.000 → not significant.
+- DINOv2 mean: Δ = +0.073218, 95 % CI = [-0.029169, 0.163440], raw p = 0.128436, Holm p = 0.385307 → not significant.
+
+**Secondary Observation (Exploratory):** DINOv2 achieved the strongest ROC‑AUC (0.580531) with an observed difference of +0.124038 versus handcrafted (95 % CI = [0.019656, 0.217525]). Reported as exploratory.
+
+**Interpretation:** DINOv2 shows the highest observed Macro F1, but statistical superiority over the handcrafted baseline was not established after Holm correction.

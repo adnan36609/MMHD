@@ -138,6 +138,10 @@ All Phase-II additions are stored under dedicated versioned paths (`results/phas
 |---|:---:|:---:|---|---|
 | `src/calibrate_late_fusion_nested.py` | Untracked | Present | Milestone 1 (EXP-P2-01) | 5×5 nested GroupKFold calibration script for text+audio late fusion with paired cluster bootstrap. |
 | `src/calibrate_audio_nested.py` | Untracked | Present | Milestone 1 (EXP-P2-02) | 5×5 nested GroupKFold calibration script for audio-only model with zero-leakage fold audit. |
+| `src/extract_vision_embeddings_p2.py` | Untracked | Present | Milestone 2 (EXP-P2-03) | Extraction script for handcrafted and pretrained vision backbone embeddings (SigLIP, DINOv2). |
+| `src/evaluate_vision_ablation_p2.py` | Untracked | Present | Milestone 2 (EXP-P2-03) | Evaluation script for 5-fold GroupKFold vision ablation with Holm-Bonferroni correction and cluster bootstrap. |
+| `tests/test_vision_ablation_p2.py` | Untracked | Present | Milestone 2 (EXP-P2-03) | Dedicated unit test suite for vision extraction and evaluation contracts (13 tests). |
+| `tests/test_siglip_inference.py` | Untracked | Present | Milestone 2 (EXP-P2-03) | Regression test verifying SigLIP image-only API call and 768-dim output structure. |
 
 ### B. Phase-II Experiment Outputs (`results/phase2_v09/`)
 | Artifact Path | Git Status | Local Status | Role in Project | Description |
@@ -151,6 +155,19 @@ All Phase-II additions are stored under dedicated versioned paths (`results/phas
 | `results/phase2_v09/exp_p2_02_audio_calibration/calibration_fit_predictions.csv` | Untracked | Present | EXP-P2-02 | Inner OOF fit predictions for audio calibrators. |
 | `results/phase2_v09/exp_p2_02_audio_calibration/fold_audit.csv` | Untracked | Present | EXP-P2-02 | Audit verification verifying 0 source video overlap across all 5 outer folds. |
 | `results/phase2_v09/exp_p2_02_audio_calibration/reliability_diagram.png` | Untracked | Present | EXP-P2-02 | 10-bin reliability diagram for audio-only raw vs. calibrated probabilities. |
+| `results/phase2_v09/exp_p2_03_vision_ablation/siglip_mean_embeddings.csv` | Ignored | Present | EXP-P2-03 | 391-sample SigLIP mean keyframe embeddings (768-dim, validated across all 8 integrity checks). |
+| `results/phase2_v09/exp_p2_03_vision_ablation/handcrafted.csv` | Ignored | Present | EXP-P2-03 | 391-sample handcrafted visual features (24-dim) for vision ablation.
+| `results/phase2_v09/exp_p2_03_vision_ablation/dinov2_mean_embeddings.csv` | Ignored | Present | EXP-P2-03 | 391-sample DINOv2 mean keyframe embeddings (384-dim).
+| `results/phase2_v09/exp_p2_03_vision_ablation/run_20261121_retry01/handcrafted_oof.csv` | Ignored | Present | EXP-P2-03 | OOF predictions for handcrafted representation (sample_id, video_id, fold, y_true, y_pred, p_humorous).
+| `results/phase2_v09/exp_p2_03_vision_ablation/run_20261121_retry01/vit_mean_oof.csv` | Ignored | Present | EXP-P2-03 | OOF predictions for ViT mean representation.
+| `results/phase2_v09/exp_p2_03_vision_ablation/run_20261121_retry01/siglip_mean_oof.csv` | Ignored | Present | EXP-P2-03 | OOF predictions for SigLIP mean representation.
+| `results/phase2_v09/exp_p2_03_vision_ablation/run_20261121_retry01/dinov2_mean_oof.csv` | Ignored | Present | EXP-P2-03 | OOF predictions for DINOv2 mean representation.
+| `results/phase2_v09/exp_p2_03_vision_ablation/run_20261121_retry01/vit_diff_oof.csv` | Ignored | Present | EXP-P2-03 | Exploratory OOF predictions for ViT diff aggregation.
+| `results/phase2_v09/exp_p2_03_vision_ablation/run_20251121_retry01/vit_concat_oof.csv` | Ignored | Present | EXP-P2-03 | Exploratory OOF predictions for ViT concat aggregation.
+| `results/phase2_v09/exp_p2_03_vision_ablation/run_20261121_retry01/evaluation_summary.json` | Ignored | Present | EXP-P2-03 | Aggregated metrics, bootstrap comparisons, and Holm‑adjusted p‑values for vision ablation experiment.
+
+
+
 
 ### C. Preserved Backups
 | Artifact Path | Git Status | Local Status | Role in Project | Description |
