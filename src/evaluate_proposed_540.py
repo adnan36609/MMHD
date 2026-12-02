@@ -1,3 +1,4 @@
+import argparse
 #!/usr/bin/env python3
 """
 src/evaluate_proposed_540.py
@@ -119,6 +120,9 @@ def load_existing_predictions(jsonl_path: Path) -> Dict[str, Dict[str, Any]]:
                     sid = rec.get("sample_id")
                     if sid:
                         existing[sid] = rec
+                except DailyQuotaExceeded as dq:
+                    logger.warning(f'Daily quota exhausted ({dq}). Stopping cleanly so checkpoint remains pristine.')
+                    break
                 except Exception as e:
                     logger.warning(f"Error parsing checkpoint line: {e}")
     return existing
