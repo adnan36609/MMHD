@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 #!/usr/bin/env python3
 """
 src/mllm_pipeline.py
@@ -65,7 +67,7 @@ class MLLMPipeline:
         if not self.client:
             raise RuntimeError("Gemini client is not initialized. Please ensure GEMINI_API_KEY is set in .env.")
 
-        models_to_try = ["gemini-2.5-flash", "gemini-3.5-flash-lite"]
+        models_to_try = ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite"]
         delay = 2.0
         
         for model_name in models_to_try:
