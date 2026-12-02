@@ -41,6 +41,32 @@ Point estimates of metrics (Macro F1, Accuracy, Balanced Accuracy) must not be r
 ### Rule 2.3: Removal of Arbitrary Performance Targets
 Arbitrary performance targets (such as "Macro F1 > 0.52") are prohibited. Success is defined strictly through controlled comparisons against verified baselines, error analysis, and calibration reliability.
 
+### Rule 2.4: Family-Wise Error Rate Control via Holm-Bonferroni Correction & Null-Centred Bootstrap
+When evaluating multiple candidate pretrained backbones or representations against a common baseline:
+- **Pre-Registration:** A single primary aggregation method (mean pooling) and a single primary outcome metric (Macro F1) must be pre-registered prior to hypothesis testing.
+- **Locked Primary Hypothesis Family ($m=3$):**
+  1. ViT-base (mean-pooled, 768 dimensions) vs. Handcrafted baseline (24 dimensions)
+  2. SigLIP-base (mean-pooled, 768 dimensions) vs. Handcrafted baseline (24 dimensions)
+  3. DINOv2-small (mean-pooled, 384 dimensions) vs. Handcrafted baseline (24 dimensions)
+  *Dimensionality Specification:* Pretrained representations preserve their native dimensionality (768 for ViT-base and SigLIP-base, 384 for DINOv2-small, 24 for handcrafted statistics). DINOv2 embeddings must not be padded, truncated, or projected to 768 dimensions.
+- **Correction Method:** The family-wise error rate ($\text{FWER} \le 0.05$) across the three primary comparisons is strictly controlled using the **Holm-Bonferroni step-down procedure**:
+  - Rank unadjusted p-values ascending: $p_{(1)} \le p_{(2)} \le \dots \le p_{(m)}$.
+  - Adjusted p-values: $p^{\text{adj}}_{(k)} = \min(1.0, \max_{j \le k} \{ (m - j + 1) \cdot p_{(j)} \})$.
+  - Step-down stopping rule: A failed earlier rank ($p_{(k)} > \frac{\alpha}{m - k + 1}$ or $p^{\text{adj}}_{(k)} > \alpha$) halts rejection at all subsequent ranks $k' > k$.
+- **Approximate Null-Centred Bootstrap Test:**
+  Hypothesis test $p$-values are computed via a paired source-video cluster bootstrap ($B=2,000$ replicates, seed 42):
+  1. Resample 24 `video_id` clusters with replacement, preserving cluster multiplicity (repeated cluster draws concatenate all associated sample indices without deduplication).
+  2. Resample candidate and baseline predictions using the identical cluster draws.
+  3. Recompute Macro F1 for both models on each replicate and calculate $\Delta^*_b = \text{MacroF1}^*_{\text{candidate}} - \text{MacroF1}^*_{\text{baseline}}$.
+  4. Compute observed delta from original predictions: $\hat{\Delta} = \text{MacroF1}_{\text{candidate}} - \text{MacroF1}_{\text{baseline}}$.
+  5. Centre bootstrap differences to impose the null hypothesis $H_0: \Delta = 0$:
+     $$\text{centered\_error}_b = \Delta^*_b - \hat{\Delta}$$
+  6. Calculate the two-sided approximate null-centred bootstrap $p$-value:
+     $$p = \frac{1 + \sum_{b=1}^B \mathbb{I}(|\text{centered\_error}_b| \ge |\hat{\Delta}|)}{B + 1}$$
+  *Methodological Classification:* This is an **approximate null-centred bootstrap test** (relying on translation invariance of the sampling distribution under $H_0$). It must **not** be described as an exact permutation test.
+- **Decision Rule:** A candidate encoder is declared statistically superior to the handcrafted baseline if and only if its Holm-adjusted bootstrap $p$-value satisfies $p_{\text{adj}} \le 0.05$ and its 95% paired cluster bootstrap confidence interval strictly excludes zero.
+- **Exploratory Analyses:** Secondary frame aggregations (such as absolute frame difference or concatenation) and secondary evaluation metrics (ROC-AUC, Brier score, Log loss) are designated as secondary exploratory analyses and must be reported as such without claiming primary superiority.
+
 ---
 
 ## 3. Modality & Architectural Disambiguation
