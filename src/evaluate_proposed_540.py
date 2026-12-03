@@ -196,6 +196,11 @@ def main():
                 logger.info(f"Processing sample {idx+1}/{len(samples)} (ID: {sid})...")
                 try:
                     analysis = pipeline.analyze_scene(sample)
+                    if isinstance(analysis, dict) and (analysis.get("status") == "error" or analysis.get("error")):
+                        err_msg = str(analysis.get("error", ""))
+                        if "429" in err_msg or "quota" in err_msg.lower() or "RESOURCE_EXHAUSTED" in err_msg:
+                            raise DailyQuotaExceeded(err_msg)
+                        raise RuntimeError(err_msg)
                     pred = analysis.get("output", {}).get("prediction", analysis.get("prediction", "non_humorous"))
                     rec = {
                         "sample_id": sid,
