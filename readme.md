@@ -245,3 +245,47 @@ A lightweight experiment used frozen text-token representations, image embedding
 
 It did not outperform the primary baseline. These experiments are adaptations informed by multimodal research themes, not faithful reproductions of the referenced papers.
 
+## 8. Dashboard
+
+The Streamlit dashboard (`src/mmhd_dashboard.py`) provides:
+
+- **Full Corpus Explorer:** scene records, available inputs, neighboring-scene context, and experimental scores when present.
+- **Evaluated Samples:** saved out-of-fold evaluation predictions (restricted to records with evaluation predictions).
+- **Experiments & Findings:** five-stream ablation configurations and individual-sample results.
+- **Architecture Status:** primary inference path, experimental branches, limitations, and future work.
+
+Last verified on 19 October 2026 (interface behavior and Python syntax checks). Re-verify in any new environment, since the dashboard needs local data, models, and saved artifacts.
+
+## 9. Research inspiration and roadmap (12-Stage MLLM Architecture v0.9)
+
+Target architecture (integrated 12-Stage MLLM pipeline):
+
+1. Multimodal Inputs (Text, Images, Audio, OCR, Emoji)
+2. Encoders & Modality-Specific Feature Extraction
+3. Multimodal Alignment
+4. Cross-Image & Temporal Scene Reasoning
+5. Conversation Memory Window (Preceding turns)
+6. Speaker-Listener Interaction Graph
+7. Indian Cultural RAG & Knowledge Retrieval
+8. Gemini 3.5 Flash-Lite MLLM Multimodal Bundle & Structured Schema
+9. Pragmatic Humor, Sarcasm & Irony Intent Classification
+10. Humor Target Identification
+11. Evidence-Grounded Explanations, Counterfactuals & Confidence Estimation
+12. Final Structured Output & Dashboard Integration
+
+Current implementation status:
+
+| Stage | Status | Implementing Module / Script |
+|---|---|---|
+| 1. Input modalities | **Implemented** | `src/multimodal_scene_loader.py` |
+| 2. Encoders | **Implemented** | `src/multimodal_scene_loader.py`, `src/mllm_pipeline.py` |
+| 3. Multimodal alignment | **Implemented** | `src/mllm_pipeline.py` (Stage 8 bundle) |
+| 4. Cross-image reasoning | **Implemented** | `src/context_and_graph.py` |
+| 5. Conversation memory | **Implemented** | `src/context_and_graph.py` |
+| 6. Speaker-listener graph | **Implemented** | `src/context_and_graph.py` |
+| 7. Cultural RAG | **Implemented** | `src/cultural_rag.py` |
+| 8. MLLM | **Implemented** | `src/mllm_pipeline.py` (Gemini 3.5 Flash-Lite) |
+| 9. Humor target | **Implemented** | `src/mllm_pipeline.py` (Structured JSON Schema) |
+| 10. Explanation generator | **Implemented** | `src/evaluate_proposed_540.py`, `src/mllm_pipeline.py` |
+| 11. Confidence | **Implemented** | `src/evaluate_proposed_540.py`, `src/mllm_pipeline.py` |
+| 12. Final output | **Implemented** | `src/mmhd_dashboard.py` (Tab 5), `src/evaluate_proposed_540.py` |
