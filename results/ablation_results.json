@@ -1,0 +1,38 @@
+{
+  "12-Stage MLLM Direct Prompt Output (Stages 1-11)": {
+    "accuracy": 59.63,
+    "macro_f1": 50.3,
+    "balanced_acc": 52.68,
+    "roc_auc": 0.5601
+  },
+  "Ablation: Text + OCR Only (No Audio/Vision/Graph)": {
+    "accuracy": 57.59,
+    "macro_f1": 56.71,
+    "balanced_acc": 57.21,
+    "roc_auc": 0.619
+  },
+  "Ablation: W/o Stage-4 Cross-Image Reasoning": {
+    "accuracy": 60.74,
+    "macro_f1": 58.91,
+    "balanced_acc": 58.94,
+    "roc_auc": 0.6784
+  },
+  "Ablation: W/o Stage-5/6/7 Graph & Cultural Context": {
+    "accuracy": 62.04,
+    "macro_f1": 61.25,
+    "balanced_acc": 61.88,
+    "roc_auc": 0.6797
+  },
+  "Proposed 12-Stage Stacker (Supervised 540 Only)": {
+    "accuracy": 62.04,
+    "macro_f1": 60.23,
+    "balanced_acc": 60.26,
+    "roc_auc": 0.6795
+  },
+  "Proposed 12-Stage Stacker + 7,289 Semi-Supervised": {
+    "accuracy": 64.63,
+    "macro_f1": 63.5,
+    "balanced_acc": 63.83,
+    "roc_auc": 0.662
+  }
+}
