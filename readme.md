@@ -221,3 +221,27 @@ The 6,290 scored rows are inference outputs, not human-verified labels and not o
 Humor-target extraction is experimental and heuristic; candidate targets are not independently verified. Explanation text describes model evidence and associations, not necessarily why a human finds a scene funny. Confidence labels are heuristic and probabilities are not calibrated.
 
 ## 7. Additional research experiments
+
+Separate experimental branches; none feeds into the primary full-corpus inference pipeline.
+
+### Neighboring-scene context
+
+A context-enrichment artifact covers all **7,289 scene records**. At least one neighboring scene had text for 6,116 records (83.9%). This is context from chronological scene order, not verified dialogue turns. The contextual model on the 391-sample set reached Macro F1 **0.5471**, below the primary text-audio baseline (**0.6306**); saved fold assignments may differ between the two runs.
+
+### ViT keyframe and cross-frame experiments
+
+Frozen ViT features were extracted for annotated-scene keyframes: 1,048 of 1,080 frame records succeeded; 524 scenes had both frames. The strongest visual-only representation by Macro F1 (absolute difference of the two frame embeddings) reached 0.5219, below the primary baseline. A visual late-fusion experiment tested multiple visual weights, and none improved on text-audio. These experiments are not a reproduction of CIRM.
+
+### Text-visual cross-modal attention
+
+A lightweight experiment used frozen text-token representations, image embeddings, and trainable text-visual cross-attention, evaluated with five-fold source-video-grouped out-of-fold predictions on 391 samples:
+
+| Metric | Text-visual attention |
+|---|---:|
+| Macro F1 | 54.26% |
+| Accuracy | 54.48% |
+| Balanced accuracy | 54.28% |
+| ROC-AUC | 0.5574 |
+
+It did not outperform the primary baseline. These experiments are adaptations informed by multimodal research themes, not faithful reproductions of the referenced papers.
+
