@@ -321,3 +321,53 @@ To launch the interactive dashboard featuring Tab 5 (🚀 Proposed 12-Stage MLLM
 ```powershell
 streamlit run src/mmhd_dashboard.py
 ```
+
+### Research references
+
+The project takes methodological inspiration from the following work, without reproducing their methods. **MMHD's prediction objective remains humor detection only.**
+
+- **M2H2: A Multimodal Multiparty Hindi Dataset for Humor Recognition in Conversations.** Motivation for multimodal humor recognition and conversational context. [Paper](https://arxiv.org/abs/2108.01260)
+- **Detecting Emotional Incongruity of Sarcasm by Commonsense Reasoning (EICR).** Ideas on retrieved context and structured reasoning, adaptable to humor. [ACL Anthology](https://aclanthology.org/2025.coling-main.608/)
+- **CFMS: Towards Explainable and Fine-Grained Chinese Multimodal Sarcasm Detection Benchmark.** Inspiration for fine-grained target/explanation design, adapted to humor. [Manuscript](https://openreview.net/pdf/77f4cb13b3274cc3cde801fdf1e8a35c00d1dd89.pdf)
+- **MMSD3.0 / CIRM.** Relevant to cross-image and text-image reasoning; MMHD's ViT experiments are not a reproduction of CIRM. [CVPR 2026 paper](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_MMSD3.0_A_Multi-Image_Benchmark_for_Real-World_Multimodal_Sarcasm_Detection_CVPR_2026_paper.html)
+
+## 10. Setup
+
+Requirements: Python 3.12, Git, FFmpeg on `PATH`, Conda recommended.
+
+```powershell
+conda create -n mmhd python=3.12
+conda activate mmhd
+pip install -r requirements.txt
+ffmpeg -version
+python --version
+```
+
+`requirements.txt` covers the extraction pipeline, evaluation scripts, and dashboard (NumPy is pinned below 2.0). `cpu_environment.yml` provides the project's CPU environment. Research experiments and the dashboard also need the local artifacts described in section 2.
+
+## 11. Run the dataset-generation pipeline
+
+The entry point accepts one YouTube URL per execution:
+
+```powershell
+python src/pipeline.py
+```
+
+Existing downloads and processed candidates are reused, and the pipeline supports checkpoint/resume after an interruption.
+
+GPU acceleration (used mainly by Faster-Whisper and EasyOCR where supported):
+
+```powershell
+$env:MMHD_USE_GPU="1"
+python src/pipeline.py
+```
+
+CPU mode:
+
+```powershell
+$env:MMHD_USE_GPU="0"
+python src/pipeline.py
+```
+
+Validate the output schema after changing execution environments.
+
