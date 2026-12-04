@@ -163,3 +163,45 @@ Scenes were sampled without using humor labels, balanced across the 24 source vi
 
 100 round-2 scenes were labeled independently by a second annotator who did not see the primary labels. Raw agreement was 61% (61/100); Cohen's kappa = 0.2383. The 39 disagreements were adjudicated. Annotators reviewed extracted audio, two keyframes, and transcript/OCR text, not the original video clips. The labels carry real subjectivity noise, which limits the scores any model can reach on this set.
 
+## 5. Supervised evaluation results
+
+All results use source-video-grouped evaluation. Subsets differ in size and composition, so values from different tables are not directly comparable.
+
+### Models and evaluation setup
+
+| Component | Method |
+|---|---|
+| Text | TF-IDF (word 1-2 grams) + class-balanced logistic regression |
+| Audio | 13 extracted audio features (duration, RMS statistics, zero-crossing statistics, spectral centroid statistics, spectral bandwidth, 85% spectral roll-off, spectral-flatness statistics, and silence-frame ratio) + StandardScaler + class-balanced logistic regression |
+| Fusion | Equal-weight probability average (50:50) |
+| Evaluation | 5-fold GroupKFold by source video, so no video appears in both train and test |
+
+### Primary expanded comparison
+
+The primary complete-case evaluation used **391 annotated samples** from 24 source videos (179 humorous, 212 non-humorous).
+
+| Configuration | Accuracy | Macro F1 | Balanced accuracy |
+|---|---:|---:|---:|
+| Text-only | 54.99% | 54.98% | — |
+| Audio-only | 62.66% | 62.48% | — |
+| Feature-level text + audio | 61.89% | 61.53% | — |
+| Equal-weight text-audio late fusion | **63.17%** | **63.06%** | **63.17%** |
+
+Reference point: always predicting `non_humorous` gives 54.2% accuracy on this set (212/391). Text-only accuracy is therefore close to the majority baseline, and the audio-based configurations are the first clearly above it.
+
+Late fusion scored highest, but its Macro F1 advantage over audio-only is small (about 0.00584) and the saved video-cluster bootstrap 95% interval for the difference includes zero, so the improvement is not established. Fusion weights are fixed at 50:50 and probabilities are not calibrated.
+
+### Five-stream ablation
+
+The five-stream comparison evaluated **343 of the 540 annotated scenes** on a shared complete-case subset (scenes without OCR were excluded). It evaluated text, audio, visual, and OCR streams alone and in combination.
+
+| Configuration | Macro F1 | Accuracy | Balanced accuracy |
+|---|---:|---:|---:|
+| Audio-only | **60.47%** | 60.93% | **61.16%** |
+| Text + audio | 60.45% | 61.22% | 60.81% |
+| All five streams | 52.53% | 53.94% | 52.58% |
+
+With the current representations and fusion approaches, adding streams did not consistently improve results. This describes the evaluated implementations and subsets, not the inherent value of those modalities.
+
+Full tables and notes: [Research Results](docs/research_results.md) and [MMHD Technical Handoff](MMHD_TECHNICAL_HANDOFF.md).
+
