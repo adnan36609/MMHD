@@ -94,3 +94,40 @@ No supported model input -> explicit unavailable status
 ```
 
 The primary full-corpus inference path uses text and audio, with an audio-only fallback. OCR, emoji, visual, context, ViT, and cross-modal-attention work exists in separate experiments and is not integrated into the primary inference pipeline.
+
+## 2. Five input modalities
+
+| Modality | Extraction / representation | Current corpus coverage |
+|---|---|---:|
+| Text | Speech transcripts generated with Faster-Whisper | 5,674 / 7,289 (77.8%) |
+| Images | Two representative keyframes from each candidate | 6,159 / 7,289 (84.5%) |
+| Audio | Mono 16 kHz WAV extracted with FFmpeg | 6,290 / 7,289 (86.3%) |
+| OCR | EasyOCR applied to representative frames | 3,865 / 7,289 (53.0%) |
+| Emoji | Heuristic information derived from transcripts | 273 / 7,289 (3.7%) |
+
+Modality counts overlap, so they do not sum to the corpus size. The emoji field is **transcript-derived**, not visual emoji detection. A modality can be naturally empty, unavailable, or failed; missing modalities are left empty and no content is fabricated.
+
+### Dataset schema and local assets
+
+Each processed video has a `sample_clips/<video_id>/dataset.json` file. Records include a stable sample ID, source video and scene references, timing, candidate metadata, modality status, transcript/OCR values, and paths to extracted images/audio.
+
+```text
+MMHD/
+├── source_videos/       # Downloaded source videos; ignored by Git
+├── sample_clips/        # Dataset JSON and extracted media; ignored by Git
+├── src/                 # Extraction, inference, experiments, and dashboard code
+├── annotations/         # Annotation guidelines, batches, and master label file
+├── results/             # Metrics and generated experiment artifacts
+├── docs/
+│   └── research_results.md
+├── MMHD_TECHNICAL_HANDOFF.md
+├── requirements.txt
+├── cpu_environment.yml
+├── validate_dataset.py
+├── benchmark_cpu.py
+└── readme.md
+```
+
+Generated media, large result CSVs, trained model files, and embedding caches are excluded from Git, so a fresh clone does not contain everything required to reproduce the current outputs or launch every dashboard panel. See [MMHD Technical Handoff](MMHD_TECHNICAL_HANDOFF.md) for the artifact checklist and verified results.
+
+## 3. Dataset validation and quality notes
