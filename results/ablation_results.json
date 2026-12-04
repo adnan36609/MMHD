@@ -1,38 +1,38 @@
 {
-  "12-Stage MLLM Direct Prompt Output (Stages 1-11)": {
-    "accuracy": 59.63,
-    "macro_f1": 50.3,
-    "balanced_acc": 52.68,
-    "roc_auc": 0.5601
+  "Text + OCR Only (Unimodal)": {
+    "accuracy": 57.78,
+    "macro_f1": 57.21,
+    "balanced_acc": 58.04,
+    "roc_auc": 0.6198
   },
-  "Ablation: Text + OCR Only (No Audio/Vision/Graph)": {
-    "accuracy": 57.59,
-    "macro_f1": 56.71,
-    "balanced_acc": 57.21,
-    "roc_auc": 0.619
-  },
-  "Ablation: W/o Stage-4 Cross-Image Reasoning": {
-    "accuracy": 60.74,
-    "macro_f1": 58.91,
-    "balanced_acc": 58.94,
-    "roc_auc": 0.6784
-  },
-  "Ablation: W/o Stage-5/6/7 Graph & Cultural Context": {
+  "Audio Prosody Only (13 Acoustic Features)": {
     "accuracy": 62.04,
-    "macro_f1": 61.25,
-    "balanced_acc": 61.88,
-    "roc_auc": 0.6797
+    "macro_f1": 60.66,
+    "balanced_acc": 60.86,
+    "roc_auc": 0.673
   },
-  "Proposed 12-Stage Stacker (Supervised 540 Only)": {
+  "Acoustic + Dense Encoders (No MLLM Stages 8-11)": {
     "accuracy": 62.04,
-    "macro_f1": 60.23,
-    "balanced_acc": 60.26,
-    "roc_auc": 0.6795
+    "macro_f1": 60.66,
+    "balanced_acc": 60.86,
+    "roc_auc": 0.673
   },
-  "Proposed 12-Stage Stacker + 7,289 Semi-Supervised": {
-    "accuracy": 64.63,
-    "macro_f1": 63.5,
-    "balanced_acc": 63.83,
-    "roc_auc": 0.662
+  "12-Stage Pipeline W/o Stage-4 Cross-Image": {
+    "accuracy": 65.0,
+    "macro_f1": 63.88,
+    "balanced_acc": 64.22,
+    "roc_auc": 0.6614
+  },
+  "12-Stage Pipeline W/o Acoustic Prosody": {
+    "accuracy": 61.67,
+    "macro_f1": 59.64,
+    "balanced_acc": 59.62,
+    "roc_auc": 0.6468
+  },
+  "Proposed Full 12-Stage Multimodal Architecture": {
+    "accuracy": 65.37,
+    "macro_f1": 64.01,
+    "balanced_acc": 64.19,
+    "roc_auc": 0.6624
   }
 }
