@@ -24,3 +24,73 @@ Dataset accounting: `7,289 accepted + 79 diversity rejections = 7,368 candidates
 Evaluation funnel: 540 annotated → 391 complete-case samples with text, audio features, visual features, and source-video IDs → 343 samples with all five streams for the ablation.
 The corpus is not fully human-labeled: full-corpus inference is not the same as supervised training or held-out evaluation.
 
+## 1. Project workflow
+
+### Dataset-generation pipeline
+
+```text
+Source video / YouTube URL
+          |
+          v
+        yt-dlp
+          |
+          v
+   Scene segmentation
+      PySceneDetect
+          |
+          v
+    Candidate formation
+          |
+          v
+   Multimodal extraction
+   +------+------+------+------+------+
+   |      |      |      |      |      |
+ Text  Images  Audio  OCR   Emoji-derived
+          |
+          v
+   Per-video dataset.json
+          |
+          v
+   Dataset validation
+```
+
+### Implemented primary inference path
+
+```text
+Validated scene corpus
+          |
+          v
+Modality availability check
+          |
+          +---------------------------+
+          |                           |
+          v                           v
+     Text model                  Audio model
+          |                           |
+          +-------------+-------------+
+                        |
+                        v
+       Fixed 50:50 text-audio probability fusion
+              when both outputs are available
+                        |
+             +----------+----------+
+             |                     |
+             v                     v
+       Text + audio             Audio-only
+          fusion                 fallback
+             |                     |
+             +----------+----------+
+                        |
+                        v
+                Humor prediction
+                        |
+                        v
+     Model evidence and uncertainty indicators
+                        |
+                        v
+       Structured output and dashboard
+
+No supported model input -> explicit unavailable status
+```
+
+The primary full-corpus inference path uses text and audio, with an audio-only fallback. OCR, emoji, visual, context, ViT, and cross-modal-attention work exists in separate experiments and is not integrated into the primary inference pipeline.
