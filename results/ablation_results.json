@@ -1,0 +1,38 @@
+{
+  "Text + OCR Only (Unimodal)": {
+    "accuracy": 57.78,
+    "macro_f1": 57.21,
+    "balanced_acc": 58.04,
+    "roc_auc": 0.6198
+  },
+  "Audio Prosody Only (13 Acoustic Features)": {
+    "accuracy": 62.04,
+    "macro_f1": 60.66,
+    "balanced_acc": 60.86,
+    "roc_auc": 0.673
+  },
+  "Acoustic + Dense Encoders (No MLLM Stages 8-11)": {
+    "accuracy": 62.04,
+    "macro_f1": 60.66,
+    "balanced_acc": 60.86,
+    "roc_auc": 0.673
+  },
+  "12-Stage Pipeline W/o Stage-4 Cross-Image": {
+    "accuracy": 65.0,
+    "macro_f1": 63.88,
+    "balanced_acc": 64.22,
+    "roc_auc": 0.6614
+  },
+  "12-Stage Pipeline W/o Acoustic Prosody": {
+    "accuracy": 61.67,
+    "macro_f1": 59.64,
+    "balanced_acc": 59.62,
+    "roc_auc": 0.6468
+  },
+  "Proposed Full 12-Stage Multimodal Architecture": {
+    "accuracy": 65.37,
+    "macro_f1": 64.01,
+    "balanced_acc": 64.19,
+    "roc_auc": 0.6624
+  }
+}
