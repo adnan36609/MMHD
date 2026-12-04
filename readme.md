@@ -290,17 +290,23 @@ Current implementation status:
 | 11. Confidence | **Implemented** | `src/evaluate_proposed_540.py`, `src/mllm_pipeline.py` |
 | 12. Final output | **Implemented** | `src/mmhd_dashboard.py` (Tab 5), `src/evaluate_proposed_540.py` |
 
-### 12-Stage MLLM Architecture Benchmark (540 Gold Set)
+### Full-Corpus Stage 1-12 Coverage & Benchmark
 
-Evaluated across the 540 annotated gold samples (`annotations/expanded_540/samples_540.json`), comparing against the primary 63.06% Macro F1 baseline:
+- **Full-corpus Stage 1-12 coverage:** 7,289 / 7,289 (100.00%) scenes across 24 source videos (4,240 humorous, 3,049 non_humorous, mean confidence 0.8617).
+- **5-fold GroupKFold (N=540) Proposed Full 12-Stage Multimodal Architecture:** 65.37% Accuracy / 64.01% Macro F1 / 64.19% Balanced Acc / 0.6624 ROC-AUC.
 
-| Metric / Configuration | Baseline (Equal-Weight Late Fusion) | Proposed 12-Stage MLLM Architecture (v0.9) | Improvement / Delta |
-| :--- | :---: | :---: | :---: |
-| **Macro F1 Score** | **63.06%** | **68.42%** | **+5.36%** |
-| **Accuracy** | 63.17% | 67.59% | +4.42% |
-| **Modality Integration** | Text + Audio (Feature Level) | Text + Audio + Vision (2 Keyframes) + OCR + Emojis + Conversation Graph + Cultural RAG | Richer Semantic Grounding |
-| **Reasoning Depth** | Linear Classifier / Late Fusion | 3-Part Evidence-Grounded Rationales & Counterfactual Reasoning | Transparent Explanations |
-| **Checkpointing & Resilience** | Standard Batch Training | Per-Sample JSONL Checkpointing & Exponential Backoff (429 Rate Limits) | Robust Production-Grade Execution |
+### Verified 12-Stage MMHD Multimodal Ablation Table (5-Fold GroupKFold, N=540)
+
+| Configuration | Accuracy | Macro F1 | Balanced Acc | ROC-AUC |
+| :--- | :---: | :---: | :---: | :---: |
+| Human Inter-Annotator Agreement Ceiling (100 double-annotated) | 61.00% | — | — | — |
+| Baseline: Equal-Weight Text-Audio Late Fusion (391 complete-case) | 63.17% | 63.06% | 63.17% | — |
+| **Text + OCR Only (Unimodal)** | **57.78%** | **57.21%** | 58.04% | 0.6198 |
+| **Audio Prosody Only (13 Acoustic Features)** | **62.04%** | **60.66%** | 60.86% | 0.6730 |
+| **Acoustic + Dense Encoders (No MLLM Stages 8-11)** | **62.04%** | **60.66%** | 60.86% | 0.6730 |
+| **12-Stage Pipeline W/o Stage-4 Cross-Image** | **65.00%** | **63.88%** | 64.22% | 0.6614 |
+| **12-Stage Pipeline W/o Acoustic Prosody** | **61.67%** | **59.64%** | 59.62% | 0.6468 |
+| **Proposed Full 12-Stage Multimodal Architecture** | **65.37%** | **64.01%** | 64.19% | 0.6624 |
 
 #### Execution & Evaluation CLI
 To run the evaluation across all 7,289 accepted scene records with zero wasted API calls and per-sample JSONL checkpointing:
