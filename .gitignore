@@ -54,3 +54,6 @@ results/expanded_540/cross_modal_reasoning/text_token_embeddings.npz
 .vscode/
 data/cached_embeddings/
 tmp_*.py
+
+tmp_*.py
+data/cached_embeddings/
