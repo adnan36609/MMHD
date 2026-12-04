@@ -371,3 +371,50 @@ python src/pipeline.py
 
 Validate the output schema after changing execution environments.
 
+## 12. Validate the dataset
+
+```powershell
+python validate_dataset.py
+```
+
+The latest documented validation covered 7,289 accepted samples and 7,368 candidates, with zero duplicate sample IDs and zero contract problems, plus the exact-transcript duplicate warning described in section 3. Use the generated report for the actual run if the dataset has been modified.
+
+## 13. Run the dashboard
+
+```powershell
+streamlit run .\src\mmhd_dashboard.py
+```
+
+Some generated CSV/model/embedding artifacts are excluded from Git. After a fresh clone, supply those artifacts or regenerate them with the scripts below.
+
+## 14. Useful documentation and scripts
+
+- [`MMHD_TECHNICAL_HANDOFF.md`](MMHD_TECHNICAL_HANDOFF.md): verified metrics, artifact locations, architecture boundaries, and dashboard checks.
+- [`docs/research_results.md`](docs/research_results.md): earlier experimental results and methodological limitations.
+- `src/predict_full_corpus_humor.py`: primary full-corpus inference.
+- `src/explain_full_corpus_humor.py`: evidence and explanation generation.
+- `src/compare_multimodal_540.py`: grouped modality/model comparisons.
+- `src/compare_late_fusion_540.py`: late-fusion evaluation from saved out-of-fold predictions.
+- `src/enrich_structured_output_with_context.py`: neighboring-scene context enrichment.
+- `src/extract_vit_keyframe_embeddings_540.py`: frozen ViT keyframe embeddings.
+- `src/compare_cross_frame_vit_540.py`: cross-frame visual experiments.
+- `src/train_cross_modal_attention_391.py`: text-visual cross-attention experiment.
+
+## 15. Limitations
+
+- Only the human-annotated subset supports supervised evaluation; the full corpus is not human-labeled.
+- Annotation is subjective: pairwise agreement on the double-annotated subset was 61%, 81% of labeled scenes (the 240 pilot and 200 round-2 single-annotator scenes) have one annotator's label, and annotators did not see the original clips.
+- The labeled set is balanced across videos, not prevalence-proportional, and covers 24 source videos.
+- Full-corpus inference outputs are not evaluation predictions.
+- The primary inference path does not integrate every modality or experimental model.
+- The late-fusion gain over audio-only is small and not statistically established; text-only performance is near the majority baseline.
+- The audio model uses simple acoustic features, and the signal it exploits (e.g. laughter, loudness, recording style) has not been analyzed.
+- The contextual and cross-modal experiments did not outperform the primary baseline.
+- OCR can capture irrelevant overlays; the derived emoji signal is sparse and heuristic.
+- Humor-target candidates are not independently verified, explanations reflect model evidence rather than causal reasons, and confidence indicators are heuristic and uncalibrated.
+- The referenced papers inform selected design choices; the project does not reproduce their full architectures.
+- Unimplemented architecture stages are future work.
+
+## License and data
+
+Review the source-video terms, dataset distribution restrictions, and licenses of third-party software and models before redistributing generated media or trained artifacts. Large local datasets, media, outputs, and caches should not be committed to Git without explicit authorization.
