@@ -131,3 +131,35 @@ MMHD/
 Generated media, large result CSVs, trained model files, and embedding caches are excluded from Git, so a fresh clone does not contain everything required to reproduce the current outputs or launch every dashboard panel. See [MMHD Technical Handoff](MMHD_TECHNICAL_HANDOFF.md) for the artifact checklist and verified results.
 
 ## 3. Dataset validation and quality notes
+
+Latest full-corpus structural validation:
+
+| Check | Result |
+|---|---:|
+| Unique sample IDs | 7,289 |
+| Duplicate sample IDs | 0 |
+| Candidate accounting problems | 0 |
+| Candidate boundary problems | 0 |
+| Dataset-contract problems | 0 |
+| Temporal-overlap pairs detected | 0 |
+| Diversity rejections | 79 |
+
+The audit also found **eight exact-transcript duplicate groups involving 26 accepted samples** (typically short, common utterances). They have not been removed automatically because their scene context differs.
+
+Structural validity does not guarantee semantic quality: transcripts may be noisy, OCR may capture channel branding or promotional text, and a present modality may not contain humor-related evidence.
+
+## 4. Human annotation
+
+540 scenes were labeled for binary humor (211 humorous, 329 non-humorous) under written guidelines ([`annotations/pilot/ANNOTATION_GUIDELINES.md`](annotations/pilot/ANNOTATION_GUIDELINES.md)). The guidelines define the label by a recognizable comedic element in the scene itself and forbid using the source video, channel, scene number, or position as evidence; a scene from a comedy source can still be `non_humorous`.
+
+| Label source | Scenes |
+|---|---:|
+| Pilot labels | 240 |
+| Round 2, single annotator | 200 |
+| Round 2, two annotators agreed | 61 |
+| Round 2, disagreements adjudicated | 39 |
+
+Scenes were sampled without using humor labels, balanced across the 24 source videos and spread across modality patterns (fixed random seed). The labeled set is therefore **not prevalence-proportional**, and its humorous share does not estimate how often scenes in the whole corpus are humorous.
+
+100 round-2 scenes were labeled independently by a second annotator who did not see the primary labels. Raw agreement was 61% (61/100); Cohen's kappa = 0.2383. The 39 disagreements were adjudicated. Annotators reviewed extracted audio, two keyframes, and transcript/OCR text, not the original video clips. The labels carry real subjectivity noise, which limits the scores any model can reach on this set.
+
