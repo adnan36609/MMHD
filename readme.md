@@ -205,3 +205,19 @@ With the current representations and fusion approaches, adding streams did not c
 
 Full tables and notes: [Research Results](docs/research_results.md) and [MMHD Technical Handoff](MMHD_TECHNICAL_HANDOFF.md).
 
+## 6. Full-corpus inference and outputs
+
+The inference output contains 7,289 rows with unique sample IDs:
+
+| Inference method/status | Records |
+|---|---:|
+| Text-audio late fusion | 5,674 |
+| Audio-only fallback | 616 |
+| No applicable model; marked unavailable | 999 |
+| **Total records** | **7,289** |
+
+The 6,290 scored rows are inference outputs, not human-verified labels and not out-of-fold evaluation predictions. No score is generated for the 999 unavailable rows.
+
+Humor-target extraction is experimental and heuristic; candidate targets are not independently verified. Explanation text describes model evidence and associations, not necessarily why a human finds a scene funny. Confidence labels are heuristic and probabilities are not calibrated.
+
+## 7. Additional research experiments
