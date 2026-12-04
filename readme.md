@@ -307,3 +307,17 @@ Current implementation status:
 | **12-Stage Pipeline W/o Stage-4 Cross-Image** | **65.00%** | **63.88%** | 64.22% | 0.6614 |
 | **12-Stage Pipeline W/o Acoustic Prosody** | **61.67%** | **59.64%** | 59.62% | 0.6468 |
 | **Proposed Full 12-Stage Multimodal Architecture** | **65.37%** | **64.01%** | 64.19% | 0.6624 |
+
+#### Execution & Evaluation CLI
+To run the evaluation across all 7,289 accepted scene records with zero wasted API calls and per-sample JSONL checkpointing:
+```powershell
+python -m src.evaluate_proposed_540 --full-corpus
+```
+To evaluate against the 540 gold samples:
+```powershell
+python -m src.evaluate_proposed_540
+```
+To launch the interactive dashboard featuring Tab 5 (🚀 Proposed 12-Stage MLLM Architecture):
+```powershell
+streamlit run src/mmhd_dashboard.py
+```
