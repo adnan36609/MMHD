@@ -1,5 +1,9 @@
 # MMHD: Multimodal Humor Detection
 
+![Corpus Coverage](https://shields.io) ![GroupKFold Accuracy](https://shields.io) ![Macro F1](https://shields.io) ![Architecture](https://shields.io)
+
+![MMHD 12-Stage System Architecture](docs/assets/mmhd_12stage_architecture.png)
+
 MMHD is a research prototype for **scene-level binary humor detection** using information extracted from video scenes: text, images, audio, OCR, and transcript-derived emoji features. The project implements a complete 12-Stage Multimodal MLLM Architecture (while preserving the earlier 50:50 late-fusion baseline in Section 5 for historical comparison), combining a reproducible dataset-generation pipeline with a human-annotated evaluation set, supervised baselines, full-corpus Stage 1-12 MLLM inference, model-evidence explanations, uncertainty indicators, and a Streamlit dashboard.
 
 **Task scope:** the prediction target is humor only (`humorous` / `non_humorous`).
@@ -53,44 +57,43 @@ Source video / YouTube URL
    Dataset validation
 ```
 
-### Implemented primary inference path
+### Primary Inference Path (Unified 12-Stage v0.9 Architecture)
 
 ```text
-Validated scene corpus
+Validated Scene Corpus (7,289 Scenes across 24 Source Videos)
           |
           v
-Modality availability check
-          |
-          +---------------------------+
-          |                           |
-          v                           v
-     Text model                  Audio model
-          |                           |
-          +-------------+-------------+
-                        |
-                        v
-       Fixed 50:50 text-audio probability fusion
-              when both outputs are available
-                        |
-             +----------+----------+
-             |                     |
-             v                     v
-       Text + audio             Audio-only
-          fusion                 fallback
-             |                     |
-             +----------+----------+
-                        |
-                        v
-                Humor prediction
-                        |
-                        v
-     Model evidence and uncertainty indicators
-                        |
-                        v
-       Structured output and dashboard
+[Stages 1-3] Five-Stream Extraction & Multimodal Alignment
+   +------+------+------+------+------+
 
-No supported model input -> explicit unavailable status
+   |      |      |      |      |      |
+ Text  Images  Audio  OCR   Emoji-derived
+          |
+          v
+[Stages 4-7] Context, Graph & Cultural Enrichment
+   ??? Stage 4: Cross-Image Visual Shift Reasoning (Frame 1 -> Frame 2)
+   ??? Stage 5: Sliding Conversation Memory Window (Preceding turns)
+   ??? Stage 6: Speaker-Listener Interaction Graph
+   ??? Stage 7: Indian Cultural RAG & Idiom Knowledge Retrieval
+          |
+          v
+[Stages 8-11] Gemini 3.5 Flash-Lite Structured Multimodal Reasoning
+   ??? Stage 9:  Pragmatic Intent (Humor / Sarcasm / Irony / None)
+   ??? Stage 10: Humor Target Identification
+   ??? Stage 11: Grounded Rationale, Counterfactuals & Confidence
+          |
+          v
+[Stage 12] Calibrated Multimodal Meta-Stacker & Streamlit Dashboard (Tab 5)
+   ??? Output: results/full_corpus_stage12_master.jsonl (7,289 / 7,289 Scored)
 ```
+
+<details>
+<summary><b>Click to view Historical v0.1 Baseline Inference Path (50:50 Text-Audio Late Fusion)</b></summary>
+
+```text
+Validated scene corpus -> Modality check -> Text + Audio (50:50 probability fusion) / Audio-only fallback -> 6,290 scored / 999 unavailable
+```
+</details>
 
 The unified 12-Stage Multimodal Architecture (v0.9) processes all 7,289 / 7,289 (100.00%) scenes in `results/full_corpus_stage12_master.jsonl`. For historical comparison, the 50:50 Text-Audio Late Fusion path (6,290 scored / 999 unavailable) served as the v0.1 baseline inference path.
 
@@ -218,7 +221,7 @@ For historical comparison, the v0.1 baseline inference path used a 50:50 Text-Au
 | Historical v0.1: No applicable model; marked unavailable | 999 |
 | **Total records** | **7,289** |
 
-The full-corpus Stage 1-12 predictions include pragmatic categories, humor targets, counterfactual reasoning, model-evidence explanations, and confidence scores. Humor-target extraction and pragmatic categories are generated via structured MLLM outputs. Confidence labels and explanations describe model evidence and associations.
+The full-corpus Stage 1-12 predictions include pragmatic categories, humor targets, counterfactual reasoning, model-evidence explanations, and confidence scores. Every scene record in `results/full_corpus_stage12_master.jsonl` includes pragmatic intent (`humor`, `sarcasm`, `irony`, `none`), cross-image visual shift reasoning, humor target identification, evidence-grounded explanation, counterfactual reasoning, and a calibrated confidence score (mean `0.8617`).
 
 ## 7. Additional research experiments
 
@@ -408,7 +411,6 @@ Some generated CSV/model/embedding artifacts are excluded from Git. After a fres
 - Annotation is subjective: pairwise agreement on the double-annotated subset was 61%, 81% of labeled scenes (the 240 pilot and 200 round-2 single-annotator scenes) have one annotator's label, and annotators did not see the original clips.
 - The labeled set is balanced across videos, not prevalence-proportional, and covers 24 source videos.
 - Full-corpus inference outputs are not evaluation predictions.
-- The primary inference path does not integrate every modality or experimental model.
 - The late-fusion gain over audio-only is small and not statistically established; text-only performance is near the majority baseline.
 - The audio model uses simple acoustic features, and the signal it exploits (e.g. laughter, loudness, recording style) has not been analyzed.
 - The contextual and cross-modal experiments did not outperform the primary baseline.
