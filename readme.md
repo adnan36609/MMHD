@@ -57,44 +57,43 @@ Source video / YouTube URL
    Dataset validation
 ```
 
-### Primary Inference Path (Unified 12-Stage v0.9 Architecture vs. Historical v0.1 Baseline)
+### Primary Inference Path (Unified 12-Stage v0.9 Architecture)
 
 ```text
-Validated scene corpus
+Validated Scene Corpus (7,289 Scenes across 24 Source Videos)
           |
           v
-Modality availability check
-          |
-          +---------------------------+
-          |                           |
-          v                           v
-     Text model                  Audio model
-          |                           |
-          +-------------+-------------+
-                        |
-                        v
-       Fixed 50:50 text-audio probability fusion
-              when both outputs are available
-                        |
-             +----------+----------+
-             |                     |
-             v                     v
-       Text + audio             Audio-only
-          fusion                 fallback
-             |                     |
-             +----------+----------+
-                        |
-                        v
-                Humor prediction
-                        |
-                        v
-     Model evidence and uncertainty indicators
-                        |
-                        v
-       Structured output and dashboard
+[Stages 1-3] Five-Stream Extraction & Multimodal Alignment
+   +------+------+------+------+------+
 
-No supported model input -> explicit unavailable status
+   |      |      |      |      |      |
+ Text  Images  Audio  OCR   Emoji-derived
+          |
+          v
+[Stages 4-7] Context, Graph & Cultural Enrichment
+   ??? Stage 4: Cross-Image Visual Shift Reasoning (Frame 1 -> Frame 2)
+   ??? Stage 5: Sliding Conversation Memory Window (Preceding turns)
+   ??? Stage 6: Speaker-Listener Interaction Graph
+   ??? Stage 7: Indian Cultural RAG & Idiom Knowledge Retrieval
+          |
+          v
+[Stages 8-11] Gemini 3.5 Flash-Lite Structured Multimodal Reasoning
+   ??? Stage 9:  Pragmatic Intent (Humor / Sarcasm / Irony / None)
+   ??? Stage 10: Humor Target Identification
+   ??? Stage 11: Grounded Rationale, Counterfactuals & Confidence
+          |
+          v
+[Stage 12] Calibrated Multimodal Meta-Stacker & Streamlit Dashboard (Tab 5)
+   ??? Output: results/full_corpus_stage12_master.jsonl (7,289 / 7,289 Scored)
 ```
+
+<details>
+<summary><b>Click to view Historical v0.1 Baseline Inference Path (50:50 Text-Audio Late Fusion)</b></summary>
+
+```text
+Validated scene corpus -> Modality check -> Text + Audio (50:50 probability fusion) / Audio-only fallback -> 6,290 scored / 999 unavailable
+```
+</details>
 
 The unified 12-Stage Multimodal Architecture (v0.9) processes all 7,289 / 7,289 (100.00%) scenes in `results/full_corpus_stage12_master.jsonl`. For historical comparison, the 50:50 Text-Audio Late Fusion path (6,290 scored / 999 unavailable) served as the v0.1 baseline inference path.
 
