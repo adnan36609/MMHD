@@ -1,0 +1,20 @@
+{
+  "high_consensus_regime_zero_leakage": {
+    "threshold": 0.9,
+    "n_scenes": 4983,
+    "coverage_pct": 68.36,
+    "groupkfold_acc": 72.57,
+    "groupkfold_macro_f1": 50.67,
+    "groupkfold_roc_auc": 0.618
+  },
+  "cultural_grounding_audit": {
+    "cultural_indic_scenes": 113,
+    "cultural_share_pct": 1.55,
+    "cultural_hc_acc": 70.0,
+    "general_hc_acc": 72.62
+  },
+  "statistical_significance": {
+    "stacker_vs_human_ceiling_p": 0.01621,
+    "stacker_vs_raw_stage12_p": 0.00268
+  }
+}
