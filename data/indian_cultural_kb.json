@@ -121,6 +121,444 @@
       "term": "Aukat",
       "category": "Slang",
       "explanation": "Socioeconomic standing or capability, frequently used in hyperbolic or boastful comedic banter."
+    },
+    {
+      "id": "kb_021",
+      "term": "Chai pe charcha",
+      "category": "Everyday Indian Socializing",
+      "explanation": "Casual tea-stall banter debating politics, cricket, and life advice."
+    },
+    {
+      "id": "kb_022",
+      "term": "Goa trip plan",
+      "category": "Friendship & Youth Humor",
+      "explanation": "Universally doomed group chat plan to visit Goa that never happens."
+    },
+    {
+      "id": "kb_023",
+      "term": "Shaadi kab kar rahe ho",
+      "category": "Family & Relatives",
+      "explanation": "Inescapable wedding interrogation by aunties and uncles at family gatherings."
+    },
+    {
+      "id": "kb_024",
+      "term": "Rishtedar aunties",
+      "category": "Family & Relatives",
+      "explanation": "Nosey relatives tracking exam marks, salaries, and marriage prospects."
+    },
+    {
+      "id": "kb_025",
+      "term": "Papa ki pari",
+      "category": "Internet Slang",
+      "explanation": "Sarcastic Indian meme trope mocking pampered behavior or reckless scooter riding."
+    },
+    {
+      "id": "kb_026",
+      "term": "Sakht launda",
+      "category": "Stand-up & Slang",
+      "explanation": "Zakir Khan's persona of a tough guy who inevitably melts at slight attention."
+    },
+    {
+      "id": "kb_027",
+      "term": "Abba nahi manenge",
+      "category": "Bollywood Meme",
+      "explanation": "3 Idiots dialogue used whenever parents will reject a risky idea."
+    },
+    {
+      "id": "kb_028",
+      "term": "Aayein baingan",
+      "category": "Viral Indian Meme",
+      "explanation": "Viral reaction expressing pure confusion during an interview or exam."
+    },
+    {
+      "id": "kb_029",
+      "term": "Binod",
+      "category": "Viral Indian Meme",
+      "explanation": "Absurdist comment-section meme where a single name becomes a punchline."
+    },
+    {
+      "id": "kb_030",
+      "term": "Rasode mein kaun tha",
+      "category": "TV Serial Meme",
+      "explanation": "Dramatic soap-opera interrogation remixed into an iconic pop-culture punchline."
+    },
+    {
+      "id": "kb_031",
+      "term": "Pawri ho rahi hai",
+      "category": "Viral Indian Meme",
+      "explanation": "Humorous parody of South Asian elitist accent and casual partying."
+    },
+    {
+      "id": "kb_032",
+      "term": "Moye moye",
+      "category": "Viral Audio & Irony",
+      "explanation": "Tragicomic soundtrack cue punctuating sudden misfortune or embarrassment."
+    },
+    {
+      "id": "kb_033",
+      "term": "Khatam tata bye bye",
+      "category": "Viral Meme",
+      "explanation": "Viral speech clip signaling instant failure or defeat."
+    },
+    {
+      "id": "kb_034",
+      "term": "Control Uday control",
+      "category": "Bollywood Meme",
+      "explanation": "Welcome catchphrase used when someone is barely holding back anger."
+    },
+    {
+      "id": "kb_035",
+      "term": "Seh lenge thoda",
+      "category": "Bollywood Meme",
+      "explanation": "Deadpan acceptance of minor suffering or humiliation."
+    },
+    {
+      "id": "kb_036",
+      "term": "Utha le re baba",
+      "category": "Bollywood Meme",
+      "explanation": "Hera Pheri plea to the heavens when surrounded by chaos."
+    },
+    {
+      "id": "kb_037",
+      "term": "Paisa hi paisa hoga",
+      "category": "Bollywood Meme",
+      "explanation": "Hera Pheri scheming pose mocking get-rich-quick delusions."
+    },
+    {
+      "id": "kb_038",
+      "term": "25 din mein paisa double",
+      "category": "Bollywood Meme",
+      "explanation": "Laxmi Chit Fund scam trope mocking unrealistic financial promises."
+    },
+    {
+      "id": "kb_039",
+      "term": "Choti bacchi ho kya",
+      "category": "Bollywood Meme",
+      "explanation": "Sarcastic line used when someone acts naive."
+    },
+    {
+      "id": "kb_040",
+      "term": "Beta tumse na ho payega",
+      "category": "Bollywood Meme",
+      "explanation": "Gangs of Wasseypur deadpan dismissal of someone's capability."
+    },
+    {
+      "id": "kb_041",
+      "term": "Apna time aayega",
+      "category": "Bollywood & Hustle",
+      "explanation": "Gully Boy anthem quoted ironically during minor struggle."
+    },
+    {
+      "id": "kb_042",
+      "term": "All is well",
+      "category": "Bollywood Meme",
+      "explanation": "3 Idiots mantra chanted to calm panic when everything is falling apart."
+    },
+    {
+      "id": "kb_043",
+      "term": "Parampara pratishtha anushasan",
+      "category": "Bollywood Meme",
+      "explanation": "Mohabbatein line used to mock overly rigid rules at home or office."
+    },
+    {
+      "id": "kb_044",
+      "term": "Tareekh pe tareekh",
+      "category": "Bollywood Meme",
+      "explanation": "Sunny Deol courtroom outburst used when deadlines keep getting delayed."
+    },
+    {
+      "id": "kb_045",
+      "term": "Picture abhi baaki hai mere dost",
+      "category": "Bollywood Meme",
+      "explanation": "Om Shanti Om line warning that chaos isn't over yet."
+    },
+    {
+      "id": "kb_046",
+      "term": "Corporate majdoor",
+      "category": "Corporate Humor",
+      "explanation": "Hinglish term for overworked employees surviving on appraisals and emails."
+    },
+    {
+      "id": "kb_047",
+      "term": "Monday blues & appraisal",
+      "category": "Corporate Humor",
+      "explanation": "IT/corporate joke contrasting heavy workload with tiny salary increments."
+    },
+    {
+      "id": "kb_048",
+      "term": "HR rangoli competition",
+      "category": "Corporate Humor",
+      "explanation": "Satire mocking HR organizing rangoli games instead of raises."
+    },
+    {
+      "id": "kb_049",
+      "term": "LinkedIn gyan",
+      "category": "Corporate & Social Media",
+      "explanation": "Parody of overly dramatic motivational stories posted on LinkedIn."
+    },
+    {
+      "id": "kb_050",
+      "term": "IIT JEE & Kota factory",
+      "category": "Academic Humor",
+      "explanation": "Darkly comic tropes around coaching pressure and hostel food."
+    },
+    {
+      "id": "kb_051",
+      "term": "Last benchers",
+      "category": "College Humor",
+      "explanation": "Back-row students known for witty commentary and last-night exam prep."
+    },
+    {
+      "id": "kb_052",
+      "term": "One night batting",
+      "category": "College Exam Humor",
+      "explanation": "Studying the entire semester syllabus the night before an exam."
+    },
+    {
+      "id": "kb_053",
+      "term": "Proxy attendance",
+      "category": "College Humor",
+      "explanation": "Answering roll call on behalf of an absent friend."
+    },
+    {
+      "id": "kb_054",
+      "term": "Hostel mess ka khana",
+      "category": "Hostel Humor",
+      "explanation": "Universal joke about watery dal and rubbery rotis in hostels."
+    },
+    {
+      "id": "kb_055",
+      "term": "Delhi metro kalesh",
+      "category": "Urban Humor",
+      "explanation": "Viral commuter arguments over seats inside the Delhi Metro."
+    },
+    {
+      "id": "kb_056",
+      "term": "Bangalore traffic & landlord",
+      "category": "Urban Humor",
+      "explanation": "Jokes about Silk Board traffic and Bengaluru landlords demanding startup pitches."
+    },
+    {
+      "id": "kb_057",
+      "term": "Mumbai spirit & local train",
+      "category": "Urban Humor",
+      "explanation": "Satire on crowded local trains and monsoon waterlogging."
+    },
+    {
+      "id": "kb_058",
+      "term": "Auto bhaiya meter",
+      "category": "Urban Humor",
+      "explanation": "Negotiating fares with auto drivers claiming broken meters."
+    },
+    {
+      "id": "kb_059",
+      "term": "IPL & gully cricket",
+      "category": "Cricket Humor",
+      "explanation": "Backyard cricket rules like one-tip one-hand out."
+    },
+    {
+      "id": "kb_060",
+      "term": "RCB Ee Sala Cup Namde",
+      "category": "Cricket Meme",
+      "explanation": "Good-natured banter around RCB fans' eternal optimism."
+    },
+    {
+      "id": "kb_061",
+      "term": "Thala for a reason",
+      "category": "Cricket Meme",
+      "explanation": "Viral meme attributing any occurrence of number 7 to MS Dhoni."
+    },
+    {
+      "id": "kb_062",
+      "term": "Chai biscuit dunk",
+      "category": "Everyday Humor",
+      "explanation": "Heartbreak when a Parle-G biscuit breaks and sinks into hot chai."
+    },
+    {
+      "id": "kb_063",
+      "term": "Free dhaniya mirchi",
+      "category": "Market Humor",
+      "explanation": "Demanding free coriander and green chilies after buying vegetables."
+    },
+    {
+      "id": "kb_064",
+      "term": "Mummy ki chappal",
+      "category": "Family Humor",
+      "explanation": "Legendary accuracy of an Indian mother's flying slipper."
+    },
+    {
+      "id": "kb_065",
+      "term": "Subah jaldi utho",
+      "category": "Parental Advice",
+      "explanation": "Parents blaming every illness or exam score on waking up late."
+    },
+    {
+      "id": "kb_066",
+      "term": "Tupperware dabba",
+      "category": "Household Humor",
+      "explanation": "High-stakes mission of never losing your mother's Tupperware box."
+    },
+    {
+      "id": "kb_067",
+      "term": "Barat dance & fufa ji",
+      "category": "Wedding Humor",
+      "explanation": "Grumpy uncle (fufa ji) offended over minor wedding catering details."
+    },
+    {
+      "id": "kb_068",
+      "term": "Sarkari daftar lunch time",
+      "category": "Bureaucracy Satire",
+      "explanation": "Government clerks perpetually saying come after lunch time."
+    },
+    {
+      "id": "kb_069",
+      "term": "Kuch bhi",
+      "category": "Hinglish Sarcasm",
+      "explanation": "Incredulous exclamation dismissing an absurd claim."
+    },
+    {
+      "id": "kb_070",
+      "term": "Heavy driver",
+      "category": "Viral Meme",
+      "explanation": "Sarcastic praise for pulling off an absurdly lucky maneuver."
+    },
+    {
+      "id": "kb_071",
+      "term": "Gajab bejjati hai",
+      "category": "Panchayat Meme",
+      "explanation": "Iconic Panchayat dialogue expressing deadpan humiliation."
+    },
+    {
+      "id": "kb_072",
+      "term": "Dekh raha hai Binod",
+      "category": "Panchayat Meme",
+      "explanation": "Catchphrase pointing out subtle hypocrisy or clever manipulation."
+    },
+    {
+      "id": "kb_073",
+      "term": "Chacha vidhayak hain humare",
+      "category": "Political Flex",
+      "explanation": "Comic boast claiming political connections to escape minor trouble."
+    },
+    {
+      "id": "kb_074",
+      "term": "So beautiful so elegant",
+      "category": "Viral Reel Trend",
+      "explanation": "Just looking like a wow—viral catchphrase complimenting anything."
+    },
+    {
+      "id": "kb_075",
+      "term": "Daya darwaza tod do",
+      "category": "CID Meme",
+      "explanation": "ACP Pradyuman's dramatic command applied to simple locks."
+    },
+    {
+      "id": "kb_076",
+      "term": "Kuch toh gadbad hai Daya",
+      "category": "CID Meme",
+      "explanation": "Suspicious detective trope applied to everyday white lies."
+    },
+    {
+      "id": "kb_077",
+      "term": "Jethalal & Babita ji",
+      "category": "TMKOC Reference",
+      "explanation": "Taarak Mehta sitcom comedy tropes involving Jethalal's awkwardness."
+    },
+    {
+      "id": "kb_078",
+      "term": "KBC lock kiya jaye",
+      "category": "Game Show Parody",
+      "explanation": "Amitabh Bachchan's KBC phrasing used for trivial everyday choices."
+    },
+    {
+      "id": "kb_079",
+      "term": "Shark Tank doglapan",
+      "category": "Startup Parody",
+      "explanation": "Ashneer Grover's catchphrase calling out hypocrisy."
+    },
+    {
+      "id": "kb_080",
+      "term": "Main toh thak gayi bhaisahab",
+      "category": "Khichdi Meme",
+      "explanation": "Hansa Parekh's iconic lazy excuse from Khichdi."
+    },
+    {
+      "id": "kb_081",
+      "term": "Maya Sarabhai middle class",
+      "category": "Sarabhai vs Sarabhai",
+      "explanation": "Snobbish high-society sarcasm mocking middle-class habits."
+    },
+    {
+      "id": "kb_082",
+      "term": "Udhaar wapas maangna",
+      "category": "Friendship Humor",
+      "explanation": "Awkward diplomacy of asking a friend to return borrowed money."
+    },
+    {
+      "id": "kb_083",
+      "term": "Biryani mein elaichi",
+      "category": "Food Humor",
+      "explanation": "Universal trauma of biting into a whole cardamom pod in biryani."
+    },
+    {
+      "id": "kb_084",
+      "term": "Soan papdi Diwali",
+      "category": "Festival Humor",
+      "explanation": "Eternal recycling of one Soan Papdi box across households."
+    },
+    {
+      "id": "kb_085",
+      "term": "Phone mein games hain",
+      "category": "Kid Trope",
+      "explanation": "Dreaded question from younger cousins demanding games on your phone."
+    },
+    {
+      "id": "kb_086",
+      "term": "Viva mein blank",
+      "category": "College Humor",
+      "explanation": "Sitting silently in front of an external examiner hoping for mercy."
+    },
+    {
+      "id": "kb_087",
+      "term": "Wi-Fi router restart",
+      "category": "Desi Tech Support",
+      "explanation": "Turning router off and on as universal cure for internet issues."
+    },
+    {
+      "id": "kb_088",
+      "term": "Old t-shirt pocha",
+      "category": "Household Humor",
+      "explanation": "Lifecycle of an Indian t-shirt ending as a floor mop (pocha)."
+    },
+    {
+      "id": "kb_089",
+      "term": "AC aur pankha saath mein",
+      "category": "Household Humor",
+      "explanation": "Running AC alongside ceiling fan to save electricity."
+    },
+    {
+      "id": "kb_090",
+      "term": "Barish aur pakode",
+      "category": "Monsoon Humor",
+      "explanation": "Pavlovian reflex to demand chai and pakodas when it rains."
+    },
+    {
+      "id": "kb_091",
+      "term": "Ola Uber cancel",
+      "category": "Commute Humor",
+      "explanation": "Drivers calling to ask destination before cancelling."
+    },
+    {
+      "id": "kb_092",
+      "term": "Sarcastic ji haan",
+      "category": "Hinglish Pragmatics",
+      "explanation": "Polite 'Ji haan bilkul' delivered with deadpan irony."
+    },
+    {
+      "id": "kb_093",
+      "term": "Arey bhai bhai bhai",
+      "category": "Viral Exclamation",
+      "explanation": "Excited reaction to an unexpected twist or savage comeback."
     }
   ]
 }
