@@ -1,6 +1,6 @@
 # MMHD: Multimodal Humor Detection
 
-![Corpus Coverage](https://shields.io) ![GroupKFold Accuracy](https://shields.io) ![Macro F1](https://shields.io) ![Architecture](https://shields.io)
+![Corpus Coverage](https://shields.io) ![Gold Stacker](https://shields.io) ![Student Distillation](https://shields.io) ![Architecture](https://shields.io)
 
 ![MMHD 12-Stage System Architecture](docs/assets/mmhd_12stage_architecture.png)
 
@@ -18,7 +18,7 @@ MMHD is a research prototype for **scene-level binary humor detection** using in
 | Accepted scene-level records | **7,289** |
 | Source videos | 24 |
 | Human-annotated scenes | 540 (100 double-annotated) |
-| Primary 12-Stage GroupKFold Evaluation | 540 samples (65.37% Accuracy, 64.01% Macro F1) |
+| Primary 12-Stage GroupKFold Evaluation | 540 samples (65.56% Accuracy, 64.12% Macro F1) | Full-Corpus Student Distillation: 73.74% Accuracy, 69.27% Macro F1, 0.7795 ROC-AUC |
 | 12-Stage Full-Corpus Coverage | 7,289 / 7,289 (100.00%) (4,240 humorous, 3,049 non_humorous, mean confidence 0.8617) |
 | Primary source-video-grouped evaluation (historical 391 subset) | 391 samples |
 | Five-stream ablation evaluation | 343 samples |
