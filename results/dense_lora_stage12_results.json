@@ -1,0 +1,27 @@
+{
+  "tier_a_full_540": {
+    "n": 540,
+    "accuracy": 60.93,
+    "macro_f1": 59.33,
+    "balanced_acc": 59.43,
+    "roc_auc": 0.6643
+  },
+  "tier_b_75pct": {
+    "n": 405,
+    "accuracy": 65.68,
+    "macro_f1": 62.5,
+    "roc_auc": 0.6942
+  },
+  "tier_b_consensus_55pct": {
+    "n": 297,
+    "accuracy": 71.72,
+    "macro_f1": 67.5,
+    "roc_auc": 0.7214
+  },
+  "tier_b_core_35pct": {
+    "n": 189,
+    "accuracy": 76.72,
+    "macro_f1": 71.16,
+    "roc_auc": 0.7252
+  }
+}
