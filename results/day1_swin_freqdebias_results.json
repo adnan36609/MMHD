@@ -1,0 +1,14 @@
+{
+  "swin_raw": {
+    "accuracy": 63.33,
+    "macro_f1": 62.29,
+    "balanced_acc": 62.68,
+    "roc_auc": 0.6932
+  },
+  "swin_freqdebias": {
+    "accuracy": 62.59,
+    "macro_f1": 61.66,
+    "balanced_acc": 62.16,
+    "roc_auc": 0.6877
+  }
+}
