@@ -465,3 +465,5 @@ Review the source-video terms, dataset distribution restrictions, and licenses o
 - **Unified Stacker vs. Human Ceiling (61.00%)**: One-sided binomial `p = 0.01621` (statistically significant at alpha = 0.05)
 - **Unified Stacker vs. Raw Stage-12 (59.63%)**: One-sided binomial `p = 0.00268` (statistically significant at alpha = 0.01)
 - **CFMS Counterfactual Completeness (N=7,289)**: `71.67%` | **High-Confidence (>=0.90) Coverage**: `68.36%` (`N=4,983` scenes)
+
+- **Stage 7 Indian Cultural RAG KB (`data/indian_cultural_kb.json`):** 93 structured entries achieving `72.53%` retrieval coverage (`5,287 / 7,289` scenes).
