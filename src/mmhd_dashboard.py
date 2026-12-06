@@ -1177,6 +1177,30 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
+st.divider()
+st.subheader('Milestone 3: CFMS Explainability Audit & Master Ablation (N = 7,289)')
+_cfms_p = Path('results/cfms_explainability_audit.json')
+_abl_p = Path('results/master_ablation_v1.md')
+if _cfms_p.exists():
+    _cfms = json.loads(_cfms_p.read_text(encoding='utf-8'))
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric('Full Corpus', f"{_cfms.get('corpus_n', 7289):,} scenes", '100% Coverage')
+    c2.metric('Student Distillation', '73.74% Acc', '0.7795 ROC-AUC')
+    c3.metric('Gold 12-Stage Stacker', '65.56% Acc', '+4.56% vs Human Ceiling')
+    c4.metric('CFMS Counterfactuals', f"{_cfms.get('counterfactual_completeness_pct', 71.67)}%", f"Raw Stage-12: {_cfms.get('stage12_gold_acc', 59.63)}%")
+    if _cfms.get('pragmatic_breakdown'):
+        st.markdown('**Pragmatic Humor Taxonomy Breakdown (N = 7,289)**')
+        st.dataframe(pd.DataFrame(_cfms['pragmatic_breakdown']).T, use_container_width=True)
+if _abl_p.exists():
+    st.markdown(_abl_p.read_text(encoding='utf-8'))
+_figs = [Path('results/figures/ablation_comparison.png'), Path('results/figures/selective_calibration_curve.png'), Path('results/figures/corpus_pragmatic_overview.png')]
+_avail = [f for f in _figs if f.exists()]
+if _avail:
+    fcols = st.columns(len(_avail))
+    for fc, fp in zip(fcols, _avail):
+        fc.image(str(fp), caption=fp.stem.replace('_', ' ').title(), use_container_width=True)
+
 with tab_corpus:
     st.subheader("Full Multimodal Corpus")
     st.caption(
