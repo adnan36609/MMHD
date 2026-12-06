@@ -57,3 +57,7 @@ tmp_*.py
 
 tmp_*.py
 data/cached_embeddings/
+
+docs/*.pptx
+docs/paper/
+src/build_mentor_deck.py
