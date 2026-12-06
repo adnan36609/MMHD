@@ -1,0 +1,44 @@
+[
+  {
+    "coverage_pct": 100,
+    "n": 540,
+    "accuracy": 65.56,
+    "macro_f1": 64.12,
+    "roc_auc": 0.6605
+  },
+  {
+    "coverage_pct": 80,
+    "n": 432,
+    "accuracy": 65.97,
+    "macro_f1": 59.11,
+    "roc_auc": 0.6367
+  },
+  {
+    "coverage_pct": 60,
+    "n": 324,
+    "accuracy": 69.14,
+    "macro_f1": 52.43,
+    "roc_auc": 0.6314
+  },
+  {
+    "coverage_pct": 45,
+    "n": 243,
+    "accuracy": 75.31,
+    "macro_f1": 53.21,
+    "roc_auc": 0.6073
+  },
+  {
+    "coverage_pct": 30,
+    "n": 162,
+    "accuracy": 76.54,
+    "macro_f1": 45.81,
+    "roc_auc": 0.6541
+  },
+  {
+    "coverage_pct": 20,
+    "n": 108,
+    "accuracy": 83.33,
+    "macro_f1": 45.45,
+    "roc_auc": 0.5735
+  }
+]
