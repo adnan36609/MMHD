@@ -1,0 +1,81 @@
+{
+  "corpus_n": 7289,
+  "humor_count": 3719,
+  "non_humor_count": 3570,
+  "mean_confidence": 0.822,
+  "high_confidence_coverage_80": 0.719,
+  "counterfactual_completeness_pct": 71.67,
+  "explanation_completeness_pct": 71.94,
+  "gold_subset_n": 540,
+  "stage12_gold_acc": 59.63,
+  "stage12_gold_macro_f1": 50.3,
+  "stage12_gold_roc_auc": 0.5601,
+  "pragmatic_breakdown": {
+    "humor": {
+      "count": 3699,
+      "pct": 50.75,
+      "humor_rate": 1.0,
+      "mean_conf": 0.9477
+    },
+    "none": {
+      "count": 3570,
+      "pct": 48.98,
+      "humor_rate": 0.0,
+      "mean_conf": 0.691
+    }
+  },
+  "cross_image_relations": {
+    "none": 2066,
+    "sequential": 282,
+    "not applicable": 81,
+    "not_applicable": 16,
+    "identical images": 4,
+    "sequential conversation frame": 4
+  },
+  "day2_metrics": {
+    "full_540": {
+      "accuracy": 64.44,
+      "macro_f1": 62.72,
+      "balanced_acc": 62.75,
+      "roc_auc": 0.6564,
+      "mean_epistemic_std": 0.0023
+    },
+    "mc_dropout_selective_curve": [
+      {
+        "coverage_pct": 100,
+        "n": 540,
+        "accuracy": 64.44,
+        "macro_f1": 62.72,
+        "roc_auc": 0.6564
+      },
+      {
+        "coverage_pct": 75,
+        "n": 405,
+        "accuracy": 64.69,
+        "macro_f1": 62.4,
+        "roc_auc": 0.653
+      },
+      {
+        "coverage_pct": 55,
+        "n": 297,
+        "accuracy": 63.3,
+        "macro_f1": 59.77,
+        "roc_auc": 0.6448
+      },
+      {
+        "coverage_pct": 40,
+        "n": 216,
+        "accuracy": 65.74,
+        "macro_f1": 61.46,
+        "roc_auc": 0.6532
+      },
+      {
+        "coverage_pct": 25,
+        "n": 136,
+        "accuracy": 66.18,
+        "macro_f1": 61.81,
+        "roc_auc": 0.6811
+      }
+    ]
+  }
+}
