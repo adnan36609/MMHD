@@ -1093,7 +1093,7 @@ with tab_proposed:
         with m1:
             st.markdown("**Keyframes (Image Modality)**")
             for idx, img_p in enumerate(modalities.get("image", {}).get("paths", [])[:3]):
-                try: st.image(img_p, caption=f"Keyframe {idx+1}", use_container_width=True)
+                try: st.image(img_p, caption=f"Keyframe {idx+1}")
                 except Exception: pass
         with m2:
             st.markdown("**Audio & Transcript**")
@@ -1191,7 +1191,7 @@ if _cfms_p.exists():
     c4.metric('CFMS Counterfactuals', f"{_cfms.get('counterfactual_completeness_pct', 71.67)}%", f"Raw Stage-12: {_cfms.get('stage12_gold_acc', 59.63)}%")
     if _cfms.get('pragmatic_breakdown'):
         st.markdown('**Pragmatic Humor Taxonomy Breakdown (N = 7,289)**')
-        st.dataframe(pd.DataFrame(_cfms['pragmatic_breakdown']).T, use_container_width=True)
+        st.dataframe(pd.DataFrame(_cfms['pragmatic_breakdown']).T)
 if _abl_p.exists():
     st.markdown(_abl_p.read_text(encoding='utf-8'))
 _figs = [Path('results/figures/ablation_comparison.png'), Path('results/figures/selective_calibration_curve.png'), Path('results/figures/corpus_pragmatic_overview.png')]
@@ -1199,7 +1199,7 @@ _avail = [f for f in _figs if f.exists()]
 if _avail:
     fcols = st.columns(len(_avail))
     for fc, fp in zip(fcols, _avail):
-        fc.image(str(fp), caption=fp.stem.replace('_', ' ').title(), use_container_width=True)
+        fc.image(str(fp), caption=fp.stem.replace('_', ' ').title())
 
 with tab_corpus:
     st.subheader("Full Multimodal Corpus")
