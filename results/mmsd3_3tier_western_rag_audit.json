@@ -1,0 +1,20 @@
+{
+  "western_kb_entries": 5125,
+  "high_relevance_hits": 7289,
+  "corpus_coverage_pct": 100.0,
+  "tier1_mmsd3_base": {
+    "acc": 61.48,
+    "f1": 60.53,
+    "auc": 0.6286
+  },
+  "tier2_ours_without_cultural_rag": {
+    "acc": 62.96,
+    "f1": 59.1,
+    "auc": 0.6614
+  },
+  "tier3_ours_with_western_cultural_rag": {
+    "acc": 65.19,
+    "f1": 61.65,
+    "auc": 0.6644
+  }
+}
