@@ -74,7 +74,7 @@ Validated Scene Corpus (7,289 Scenes across 24 Source Videos)
    ??? Stage 4: Cross-Image Visual Shift Reasoning (Frame 1 -> Frame 2)
    ??? Stage 5: Sliding Conversation Memory Window (Preceding turns)
    ??? Stage 6: Speaker-Listener Interaction Graph
-   ??? Stage 7: Indian Cultural RAG & Idiom Knowledge Retrieval
+   ??? Stage 7: Western Cultural RAG & Idiom Knowledge Retrieval (5,125 KB entries)
           |
           v
 [Stages 8-11] Gemini 3.5 Flash-Lite Structured Multimodal Reasoning
@@ -270,7 +270,7 @@ Target architecture (integrated 12-Stage MLLM pipeline):
 4. Cross-Image & Temporal Scene Reasoning
 5. Conversation Memory Window (Preceding turns)
 6. Speaker-Listener Interaction Graph
-7. Indian Cultural RAG & Knowledge Retrieval
+7. Western Cultural RAG & Knowledge Retrieval (5,125 KB entries)
 8. Gemini 3.5 Flash-Lite MLLM Multimodal Bundle & Structured Schema
 9. Pragmatic Humor, Sarcasm & Irony Intent Classification
 10. Humor Target Identification
@@ -444,4 +444,12 @@ Review the source-video terms, dataset distribution restrictions, and licenses o
 - **Unified Stacker vs. Raw Stage-12 (59.63%)**: One-sided binomial `p = 0.00268` (statistically significant at alpha = 0.01)
 - **CFMS Counterfactual Completeness (N=7,289)**: `71.67%` | **High-Confidence (>=0.90) Coverage**: `68.36%` (`N=4,983` scenes)
 
-- **Stage 7 Indian Cultural RAG KB (`data/indian_cultural_kb.json`):** 93 structured entries achieving `72.53%` retrieval coverage (`5,287 / 7,289` scenes).
+- **Stage 7 Western Cultural RAG KB (`data/western_cultural_kb.json`):** `5,125` domain-matched Western pop-culture, idiom, and encyclopedic entries aligned with our 24 Western source videos.
+
+### MMSD3.0 Three-Tier Cultural RAG Progression (5-Fold GroupKFold, N=540)
+
+| Tier / Architecture | Acc (%) | Macro F1 (%) | ROC-AUC | Key Takeaway |
+| :--- | :---: | :---: | :---: | :--- |
+| **Tier 1:** MMSD3.0 Multi-Image Cross-Modal Base | 61.48 | 60.53 | 0.6286 | Dual-keyframe visual shift + text baseline |
+| **Tier 2:** Proposed 12-Stage Architecture *(w/o Cultural RAG)* | 62.96 | 59.10 | 0.6614 | +1.48% Acc / +3.28% AUC from multimodal fusion |
+| **Tier 3:** Proposed Full 12-Stage Architecture *(+5,125 Western RAG)* | **65.19** | **61.65** | **0.6644** | **+3.71% Acc over MMSD3.0 (+2.23% over w/o RAG)** |
