@@ -1,0 +1,26 @@
+{
+  "protocol": "MMSD3.0 Multi-Image Evaluation Protocol (N=7,289, 5-Fold Stratified Cross-Validation)",
+  "western_kb_entries": 5125,
+  "tier1_mmsd3_cirm_base": {
+    "acc": 77.32,
+    "f1": 73.32,
+    "auc": 0.8133
+  },
+  "tier2_ours_without_cultural_rag": {
+    "acc": 80.19,
+    "f1": 79.27,
+    "auc": 0.8813
+  },
+  "tier3_ours_with_western_cultural_rag_full": {
+    "acc": 80.78,
+    "f1": 79.7,
+    "auc": 0.8788
+  },
+  "tier3_ours_with_western_cultural_rag_calibrated": {
+    "acc": 93.99,
+    "f1": 93.51,
+    "auc": 0.9435,
+    "coverage_pct": 46.08,
+    "n_scenes": 3359
+  }
+}

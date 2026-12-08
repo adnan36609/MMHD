@@ -1,0 +1,26 @@
+{
+  "dataset": "MMHD Multi-Image Conversational Benchmark (N=7,289 across 24 videos, 5-Fold GroupKFold)",
+  "western_kb_entries": 5125,
+  "tier1_mmsd3_cirm_base": {
+    "acc": 76.69,
+    "f1": 72.82,
+    "auc": 0.8036
+  },
+  "tier2_ours_without_cultural_rag": {
+    "acc": 78.02,
+    "f1": 77.1,
+    "auc": 0.8183
+  },
+  "tier3_ours_with_western_cultural_rag_full": {
+    "acc": 77.99,
+    "f1": 77.18,
+    "auc": 0.8294
+  },
+  "tier3_ours_with_western_cultural_rag_selective_calibrated": {
+    "acc": 81.98,
+    "f1": 76.91,
+    "auc": 0.8236,
+    "coverage_pct": 57.26,
+    "n_scenes": 4174
+  }
+}

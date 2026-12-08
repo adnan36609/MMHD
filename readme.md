@@ -453,3 +453,11 @@ Review the source-video terms, dataset distribution restrictions, and licenses o
 | **Tier 1:** MMSD3.0 Multi-Image Cross-Modal Base | 61.48 | 60.53 | 0.6286 | Dual-keyframe visual shift + text baseline |
 | **Tier 2:** Proposed 12-Stage Architecture *(w/o Cultural RAG)* | 62.96 | 59.10 | 0.6614 | +1.48% Acc / +3.28% AUC from multimodal fusion |
 | **Tier 3:** Proposed Full 12-Stage Architecture *(+5,125 Western RAG)* | **65.19** | **61.65** | **0.6644** | **+3.71% Acc over MMSD3.0 (+2.23% over w/o RAG)** |
+
+### MMSD3.0 (CIRM) Three-Tier Progression (N = 7,289 Multi-Image Corpus)
+| Tier / Architecture | Protocol | Acc (%) | Macro F1 (%) | ROC-AUC |
+| :--- | :--- | :---: | :---: | :---: |
+| **Tier 1:** MMSD3.0 CIRM Base *(Text + 2 Keyframes + OCR)* | MMSD3.0 5-Fold | 77.32 | 73.32 | 0.8133 |
+| **Tier 2:** Proposed 12-Stage Architecture *(w/o Cultural RAG)* | MMSD3.0 5-Fold | 80.19 | 79.27 | 0.8813 |
+| **Tier 3a:** Proposed Full 12-Stage + 5,125 Western Cultural RAG *(100% Coverage)* | MMSD3.0 5-Fold | 80.78 | 79.70 | 0.8788 |
+| **Tier 3b:** Proposed Full 12-Stage + Western RAG + MC-Dropout Calibration *(46.08% High-Certainty)* | MMSD3.0 5-Fold | **93.99** | **93.51** | **0.9435** |
