@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+
+  --bg-page-light: #fafafa;
+  --bg-page-dark: #09090b;
+
+  --bg-card-light: #ffffff;
+  --bg-card-dark: #111114;
+
+  --bg-subtle-light: #f4f4f5;
+  --bg-subtle-dark: #18181b;
+
+  --border-light: #e4e4e7;
+  --border-dark: #27272a;
+
+  --text-primary-light: #09090b;
+  --text-primary-dark: #fafafa;
+
+  --text-secondary-light: #52525b;
+  --text-secondary-dark: #a1a1aa;
+
+  --text-muted-light: #71717a;
+  --text-muted-dark: #71717a;
+
+  --accent-teal-light: #0d9488;
+  --accent-teal-dark: #2dd4bf;
+
+  --accent-teal-soft-light: #f0fdfa;
+  --accent-teal-soft-dark: rgba(13, 148, 136, 0.14);
+
+  --accent-amber-light: #d97706;
+  --accent-amber-dark: #fbbf24;
+
+  --accent-amber-soft-light: #fffbeb;
+  --accent-amber-soft-dark: rgba(217, 119, 6, 0.14);
+
+  /* Fallback defaults (light) */
+  --bg-page: var(--bg-page-light);
+  --bg-card: var(--bg-card-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --border-hairline: var(--border-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --accent-teal: var(--accent-teal-light);
+  --accent-teal-soft: var(--accent-teal-soft-light);
+  --accent-amber: var(--accent-amber-light);
+  --accent-amber-soft: var(--accent-amber-soft-light);
+
+  accent-color: var(--accent-teal);
+  scrollbar-color: #a1a1aa transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: var(--bg-page-dark);
+    --bg-card: var(--bg-card-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --border-hairline: var(--border-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --accent-teal: var(--accent-teal-dark);
+    --accent-teal-soft: var(--accent-teal-soft-dark);
+    --accent-amber: var(--accent-amber-dark);
+    --accent-amber-soft: var(--accent-amber-soft-dark);
+    scrollbar-color: #3f3f46 transparent;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-card: light-dark(var(--bg-card-light), var(--bg-card-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --border-hairline: light-dark(var(--border-light), var(--border-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --accent-teal: light-dark(var(--accent-teal-light), var(--accent-teal-dark));
+    --accent-teal-soft: light-dark(var(--accent-teal-soft-light), var(--accent-teal-soft-dark));
+    --accent-amber: light-dark(var(--accent-amber-light), var(--accent-amber-dark));
+    --accent-amber-soft: light-dark(var(--accent-amber-soft-light), var(--accent-amber-soft-dark));
+    scrollbar-color: light-dark(#a1a1aa, #3f3f46) transparent;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg-page: var(--bg-page-dark);
+  --bg-card: var(--bg-card-dark);
+  --bg-subtle: var(--bg-subtle-dark);
+  --border-hairline: var(--border-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --text-muted: var(--text-muted-dark);
+  --accent-teal: var(--accent-teal-dark);
+  --accent-teal-soft: var(--accent-teal-soft-dark);
+  --accent-amber: var(--accent-amber-dark);
+  --accent-amber-soft: var(--accent-amber-soft-dark);
+  scrollbar-color: #3f3f46 transparent;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --bg-page: var(--bg-page-light);
+  --bg-card: var(--bg-card-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --border-hairline: var(--border-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --accent-teal: var(--accent-teal-light);
+  --accent-teal-soft: var(--accent-teal-soft-light);
+  --accent-amber: var(--accent-amber-light);
+  --accent-amber-soft: var(--accent-amber-soft-light);
+  scrollbar-color: #a1a1aa transparent;
+}
+
+/* Theme toggle icon visibility without JS-only classes */
+.theme-icon-sun {
+  display: none;
+}
+.theme-icon-moon {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  display: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(9, 9, 11, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* Subtle editorial grid background for hero */
+.editorial-grid {
+  background-image: linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

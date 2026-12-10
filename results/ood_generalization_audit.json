@@ -1,0 +1,10 @@
+{
+  "train_videos": 18,
+  "ood_heldout_videos": 6,
+  "ood_test_scenes": 1416,
+  "ood_full_acc": 55.93,
+  "ood_full_macro_f1": 42.62,
+  "ood_full_roc_auc": 0.5557,
+  "ood_selective_65_acc": 57.72,
+  "ood_selective_65_auc": 0.5312
+}

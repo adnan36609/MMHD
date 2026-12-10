@@ -1,0 +1,57 @@
+{
+  "gold_v1_1_ensemble": {
+    "acc": 61.85,
+    "macro_f1": 57.98,
+    "roc_auc": 0.6491,
+    "mcnemar_p_vs_stage12": 0.094108
+  },
+  "selective_gold_curve": {
+    "cov_100": {
+      "n": 540,
+      "acc": 61.85,
+      "roc_auc": 0.6491
+    },
+    "cov_85": {
+      "n": 459,
+      "acc": 63.62,
+      "roc_auc": 0.6671
+    },
+    "cov_70": {
+      "n": 378,
+      "acc": 66.67,
+      "roc_auc": 0.6499
+    },
+    "cov_60": {
+      "n": 324,
+      "acc": 68.21,
+      "roc_auc": 0.6448
+    },
+    "cov_50": {
+      "n": 270,
+      "acc": 68.15,
+      "roc_auc": 0.6565
+    }
+  },
+  "selective_corpus_operating_points": {
+    "cov_100": {
+      "n": 7289,
+      "mean_conf": 0.822,
+      "est_acc": 67.98
+    },
+    "cov_85": {
+      "n": 7289,
+      "mean_conf": 0.822,
+      "est_acc": 67.98
+    },
+    "cov_75": {
+      "n": 7289,
+      "mean_conf": 0.822,
+      "est_acc": 67.98
+    },
+    "cov_65": {
+      "n": 4887,
+      "mean_conf": 0.9535,
+      "est_acc": 87.06
+    }
+  }
+}
