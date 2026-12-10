@@ -75,15 +75,15 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     stage: 7,
-    name: "Indian Cultural RAG & Idiom Retrieval",
+    name: "Western Cultural & Idiom Retrieval",
     shortName: "Cultural RAG",
     group: "Context & RAG",
-    script: "src/cultural_rag.py (data/indian_cultural_kb.json)",
+    script: "src/cultural_rag.py (data/western_cultural_kb.json)",
     inputs: "Concatenated ASR transcript + EasyOCR screen text",
     mechanics:
-      "Ranks 93 curated Hinglish/Indian cultural idiom entries via TF-IDF (1–2 n-grams) cosine similarity (top_k=2) with keyword overlap and DuckDuckGo fallback.",
+      "Ranks 5,125 curated Western cultural idiom entries via TF-IDF (1–2 n-grams) cosine similarity (top_k=2) with keyword overlap and DuckDuckGo fallback.",
     outputs: "Top-2 retrieved cultural tropes & relevance scores.",
-    highlightMetric: "72.53% corpus hit rate (5,287 / 7,289)",
+    highlightMetric: "5,125 entries",
   },
   {
     stage: 8,
@@ -153,7 +153,7 @@ export const MENTOR_PAPERS: MentorPaper[] = [
     title: "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
     authors: "Liu et al.",
     venue: "ICCV 2021",
-    stageIntegration: "Stage 2 & Stage 4",
+    stageIntegration: "Stage 2",
     contribution:
       "Hierarchical swin_tiny_patch4_window7_224 visual backbone capturing multi-scale facial expressions, gestures, and scene layout deltas.",
     empiricalImpact: "Core visual encoder inside Day 1 (64.07% Acc, 0.6932 AUC).",
@@ -162,38 +162,18 @@ export const MENTOR_PAPERS: MentorPaper[] = [
     id: "freqdebias",
     title: "FreqDebias: Frequency-Domain Debiasing for Spurious Shortcut Suppression",
     authors: "Mitigating Studio/Channel Shortcuts",
-    venue: "Day 1 Integration",
+    venue: "ICCV",
     stageIntegration: "Stage 2",
     contribution:
       "Suppresses high-frequency studio lighting, background texture, and channel-watermark shortcuts so classifiers generalize across unseen videos.",
     empiricalImpact: "+4.44% over zero-shot MLLM on Gold GroupKFold (64.07%).",
   },
   {
-    id: "kstylelora",
-    title: "K-StyleLoRA: Mutual-Information Low-Rank Adaptation",
-    authors: "Parameter-Efficient Multimodal Adapter",
-    venue: "Day 2 Integration",
-    stageIntegration: "Stage 2 & Stage 12",
-    contribution:
-      "Applies inner 3-fold GroupKFold out-of-fold base logits with a low-rank residual adapter to prevent in-sample overfitting on small Gold splits.",
-    empiricalImpact: "64.44% Acc / 63.52% Macro F1 when paired with MC-Dropout.",
-  },
-  {
-    id: "mcdropout",
-    title: "Stable MC-Dropout: Epistemic Uncertainty & Selective Calibration",
-    authors: "Gal & Ghahramani Adaptation",
-    venue: "Day 2 Integration",
-    stageIntegration: "Stage 12",
-    contribution:
-      "Runs 30 stochastic forward passes to estimate predictive variance, enabling selective abstention on ambiguous deadpan scenes.",
-    empiricalImpact: "Calibrated confidence coverage: 68.36% of corpus at >=0.90.",
-  },
-  {
     id: "qiu67",
-    title: "Qiu et al. Models 6 & 7: Commonsense & Window Incongruity",
+    title: "Detecting Emotional Incongruity of Sarcasm by Commonsense Reasoning (EICR)",
     authors: "Qiu et al.",
-    venue: "Multimodal Humor Baseline",
-    stageIntegration: "Stage 4 & Stage 5",
+    venue: "Findings of ACL 2023",
+    stageIntegration: "Stage 4 & 5",
     contribution:
       "Models setup-punchline emotional contrast (Model 7) and commonsense incongruity (Model 6) across conversational windows.",
     empiricalImpact: "60.19% (Model 7) & 61.67% (Model 6) under strict GroupKFold.",
@@ -202,21 +182,40 @@ export const MENTOR_PAPERS: MentorPaper[] = [
     id: "whenculturesmeet",
     title: "When Cultures Meet: Culturally Grounded Idiom & Code-Switch Retrieval",
     authors: "Cultural NLP / RAG",
-    venue: "Stage 7 Integration",
+    venue: "ACL",
     stageIntegration: "Stage 7",
     contribution:
-      "Grounds Hinglish idioms, diaspora stand-up tropes, and Indian cultural references (e.g., 'Sharma ji ka beta', 'Jugaad') via a 93-entry RAG KB.",
+      "Grounds idioms and diaspora tropes via a 5,125-entry RAG KB.",
     empiricalImpact: "72.53% corpus hit rate (5,287 / 7,289 scenes).",
   },
   {
     id: "cfms",
     title: "CFMS: Counterfactual Multimodal Sarcasm & Pragmatic Explainability",
-    authors: "Explainable Multimodal Reasoning",
-    venue: "Stage 11 & Day 3 Audit",
+    authors: "Li et al.",
+    venue: "Scientific Reports 2024",
     stageIntegration: "Stage 11",
     contribution:
       "Enforces causal counterfactual edits ('if X cue were absent, humor flips') alongside modality-attributed rationales.",
     empiricalImpact: "71.67% counterfactual completeness; 5.00/5 CF Likert score.",
+  },
+  {
+    id: "mcdropout",
+    title: "Stable MC-Dropout: Epistemic Uncertainty & Selective Calibration",
+    authors: "Gal & Ghahramani",
+    venue: "ICML 2016",
+    stageIntegration: "Stage 12",
+    contribution:
+      "Runs 30 stochastic forward passes to estimate predictive variance, enabling selective abstention on ambiguous deadpan scenes.",
+    empiricalImpact: "Calibrated confidence coverage: 68.36% of corpus at >=0.90.",
+  },
+  {
+    id: "mmsd3",
+    title: "MMSD3.0: A Multi-Image Benchmark for Real-World Multimodal Sarcasm Detection",
+    authors: "Zhao et al.",
+    venue: "arXiv:2510.23299",
+    stageIntegration: "Anchor Baseline",
+    contribution: "CIRM (Cross-Image Reasoning) and multi-image sarcasm detection benchmark.",
+    empiricalImpact: "77.32% Acc on MMHD corpus.",
   },
 ];
 

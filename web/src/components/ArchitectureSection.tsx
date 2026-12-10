@@ -30,7 +30,7 @@ export function ArchitectureSection({ onZoomDiagram }: ArchitectureSectionProps)
               Section 02 · Architecture & Literature Synthesis
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              12-Stage Pipeline & 7 Integrated Mentor Papers
+              12-Stage Pipeline & 7 Foundational Papers
             </h2>
           </div>
 
@@ -44,11 +44,10 @@ export function ArchitectureSection({ onZoomDiagram }: ArchitectureSectionProps)
               role="tab"
               aria-selected={activeTab === "stages"}
               onClick={() => setActiveTab("stages")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                activeTab === "stages"
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${activeTab === "stages"
                   ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
+                }`}
             >
               <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
               Stages 1–12
@@ -58,14 +57,13 @@ export function ArchitectureSection({ onZoomDiagram }: ArchitectureSectionProps)
               role="tab"
               aria-selected={activeTab === "papers"}
               onClick={() => setActiveTab("papers")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                activeTab === "papers"
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${activeTab === "papers"
                   ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
+                }`}
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              7 Mentor Papers
+              7 Papers
             </button>
           </div>
         </div>
@@ -119,16 +117,14 @@ export function ArchitectureSection({ onZoomDiagram }: ArchitectureSectionProps)
                         key={stage.stage}
                         type="button"
                         onClick={() => setSelectedStageNum(stage.stage)}
-                        className={`flex flex-col items-start rounded-md border p-2.5 text-left transition-colors ${
-                          active
+                        className={`flex flex-col items-start rounded-md border p-2.5 text-left transition-colors ${active
                             ? "border-[var(--accent-teal)] bg-[var(--accent-teal-soft)]"
                             : "border-[var(--border-hairline)] bg-[var(--bg-page)] hover:border-[var(--text-muted)]"
-                        }`}
+                          }`}
                       >
                         <span
-                          className={`font-mono text-[11px] font-semibold ${
-                            active ? "text-[var(--accent-teal)]" : "text-[var(--text-muted)]"
-                          }`}
+                          className={`font-mono text-[11px] font-semibold ${active ? "text-[var(--accent-teal)]" : "text-[var(--text-muted)]"
+                            }`}
                         >
                           STAGE {String(stage.stage).padStart(2, "0")}
                         </span>
@@ -189,18 +185,19 @@ export function ArchitectureSection({ onZoomDiagram }: ArchitectureSectionProps)
             ) : (
               <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {MENTOR_PAPERS.map((paper) => {
+                  {MENTOR_PAPERS.map((paper, idx) => {
                     const active = paper.id === selectedPaperId;
+                    const isFullWidth = idx === 6; // 7th paper (idx 6) spans full width
                     return (
                       <button
                         key={paper.id}
                         type="button"
                         onClick={() => setSelectedPaperId(paper.id)}
-                        className={`flex flex-col items-start rounded-md border p-3 text-left transition-colors ${
-                          active
+                        className={`flex flex-col items-start rounded-md border p-3 text-left transition-colors ${isFullWidth ? "sm:col-span-2" : ""
+                          } ${active
                             ? "border-[var(--accent-teal)] bg-[var(--accent-teal-soft)]"
                             : "border-[var(--border-hairline)] bg-[var(--bg-page)] hover:border-[var(--text-muted)]"
-                        }`}
+                          }`}
                       >
                         <div className="flex w-full items-center justify-between gap-2">
                           <span className="font-mono text-[11px] font-semibold text-[var(--accent-teal)]">

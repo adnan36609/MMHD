@@ -57,9 +57,6 @@ export function Navbar() {
             <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
           <span>MMHD</span>
-          <span className="rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[var(--text-secondary)]">
-            v1.1
-          </span>
         </a>
 
         <nav aria-label="Primary sections" className="hidden items-center gap-6 md:flex">
