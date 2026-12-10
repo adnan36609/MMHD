@@ -317,58 +317,39 @@ export const ABLATION_ROWS: AblationRow[] = [
 
 export const FIGURES: FigureItem[] = [
   {
-    id: "arch",
-    src: "/figures/mmhd_12stage_architecture.png",
-    title: "12-Stage MMHD Architecture",
-    caption:
-      "End-to-end 5-stream ingestion, cross-image delta, 3-turn memory graph, Stage-7 Cultural RAG, MLLM pragmatic schema, and Stage-12 Gold Stacker + Student Distillation.",
-    tag: "Architecture",
+    id: "fig1",
+    src: "/figures/fig1_mmsd3_3tier_growth.png",
+    title: "Three-Tier Empirical Growth",
+    tag: "Growth",
+    caption: "Empirical progression anchored on MMSD3.0 (N = 7,289), demonstrating the impact of MMHD's 12-stage architecture and cultural RAG.",
   },
   {
-    id: "ablation",
+    id: "fig2",
+    src: "/figures/fig2_groupkfold_robustness.png",
+    title: "Unseen-Video GroupKFold Robustness",
+    tag: "Robustness",
+    caption: "Zero speaker leakage evaluation via GroupKFold(by=video_id), ensuring generalization across unseen video sources.",
+  },
+  {
+    id: "fig3",
     src: "/figures/ablation_comparison.png",
-    title: "Master Component Ablation Comparison",
-    caption:
-      "Progression from Raw Stage-12 MLLM (59.63%) and Human Ceiling (61.00%) through Swin+FreqDebias (64.07%), K-StyleLoRA (64.44%), Gold Stacker (65.56%), and Student Distillation (73.74%).",
-    tag: "Ablations",
+    title: "Component & Modality Ablation",
+    tag: "Ablation",
+    caption: "Granular analysis of component contributions (prosody, memory, graph) on the Gold N=540 subset.",
   },
   {
-    id: "calibration",
+    id: "fig4",
     src: "/figures/selective_calibration_curve.png",
-    title: "Selective Calibration & Confidence Curve",
-    caption:
-      "Accuracy–coverage trade-off across confidence thresholds, illustrating high-confidence >=0.90 coverage (68.36% of corpus, N=4,983 scenes).",
+    title: "Risk–Coverage Trade-Off",
     tag: "Calibration",
-  },
-  {
-    id: "taxonomy",
-    src: "/figures/pragmatic_taxonomy_chart.png",
-    title: "Pragmatic Intent Taxonomy Distribution",
-    caption:
-      "Breakdown of Stage-9 pragmatic mechanisms across all 7,289 scenes: direct humor (3,699), non-humorous (3,570), sarcasm (12), and irony (8).",
-    tag: "Taxonomy",
-  },
-  {
-    id: "significance",
-    src: "/figures/significance_gain_chart.png",
-    title: "Statistical Significance Gains",
-    caption:
-      "One-sided binomial significance tests confirming Unified Stacker (65.56%) outperforms both Human Ceiling (p=0.01621) and Raw MLLM (p=0.00268).",
-    tag: "Significance",
-  },
-  {
-    id: "qualitative",
-    src: "/figures/qualitative_case_study.png",
-    title: "Qualitative CFMS Case Study",
-    caption:
-      "Multimodal scene walkthrough showing ASR, EasyOCR, Cultural RAG retrieval, MLLM pragmatic rationale, and CFMS counterfactual edit.",
-    tag: "Case Study",
+    caption: "Uncertainty-aware selective prediction curve via 30-pass MC-Dropout, showing accuracy gains at restricted coverage.",
   },
 ];
 
-export const BIBTEX_CITATION = `@inproceedings{mmhd2026conversational,
-  title     = {MMHD: Breaking the Subjectivity--Leakage Paradox in Conversational Multimodal Humor Detection},
-  author    = {MMHD Research Group},
-  year      = {2026},
-  note      = {7,289-scene 5-stream benchmark with GroupKFold(video_id) zero-leakage evaluation, Stage-7 Cultural RAG, and CFMS counterfactual rationales}
+export const BIBTEX_CITATION = `@article{mmhd2025culture,
+  title={MMHD: Culture-Grounded Multimodal Humor Detection in Real-World Conversations},
+  author={Adnan, M. and Research Group},
+  journal={arXiv preprint},
+  year={2025},
+  url={https://github.com/adnan36609/MMHD}
 }`;

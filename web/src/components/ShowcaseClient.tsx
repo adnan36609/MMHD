@@ -25,7 +25,7 @@ export function ShowcaseClient({ metrics, ood }: ShowcaseClientProps) {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1">
-        <HeroSection metrics={metrics} />
+        <HeroSection />
         <ArchitectureSection onZoomDiagram={() => setSelectedFigure(FIGURES[0])} />
         <AblationAndFiguresSection ood={ood} onSelectFigure={setSelectedFigure} />
         <CorpusExplorerSection onSelectScene={setSelectedScene} />
