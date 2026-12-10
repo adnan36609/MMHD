@@ -20,7 +20,7 @@ export function ReproducibilitySection() {
       citation: "Chauhan et al. (2021)",
       title: "M2H2: A Multimodal Multiparty Hindi Dataset for Humor Recognition in Conversations",
       venue: "ICMI",
-      url: "https://dl.acm.org/pdf/10.1145/3462244.3479959",
+      url: "https://arxiv.org/pdf/2108.01260",
     },
     {
       id: 3,
