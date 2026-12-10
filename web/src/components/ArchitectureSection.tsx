@@ -45,8 +45,8 @@ export function ArchitectureSection({ onZoomDiagram }: ArchitectureSectionProps)
               aria-selected={activeTab === "stages"}
               onClick={() => setActiveTab("stages")}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${activeTab === "stages"
-                  ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
             >
               <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
@@ -58,8 +58,8 @@ export function ArchitectureSection({ onZoomDiagram }: ArchitectureSectionProps)
               aria-selected={activeTab === "papers"}
               onClick={() => setActiveTab("papers")}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${activeTab === "papers"
-                  ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -74,7 +74,7 @@ export function ArchitectureSection({ onZoomDiagram }: ArchitectureSectionProps)
             <div className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)]">
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-2.5">
                 <span className="font-mono text-xs font-medium text-[var(--text-secondary)]">
-                  figures/mmhd_12stage_architecture.png
+                  System Architecture
                 </span>
                 <button
                   type="button"
@@ -118,8 +118,8 @@ export function ArchitectureSection({ onZoomDiagram }: ArchitectureSectionProps)
                         type="button"
                         onClick={() => setSelectedStageNum(stage.stage)}
                         className={`flex flex-col items-start rounded-md border p-2.5 text-left transition-colors ${active
-                            ? "border-[var(--accent-teal)] bg-[var(--accent-teal-soft)]"
-                            : "border-[var(--border-hairline)] bg-[var(--bg-page)] hover:border-[var(--text-muted)]"
+                          ? "border-[var(--accent-teal)] bg-[var(--accent-teal-soft)]"
+                          : "border-[var(--border-hairline)] bg-[var(--bg-page)] hover:border-[var(--text-muted)]"
                           }`}
                       >
                         <span

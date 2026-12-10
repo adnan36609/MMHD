@@ -20,7 +20,7 @@ export function AblationAndFiguresSection({
 }: AblationAndFiguresSectionProps) {
   return (
     <section
-      id="ablations"
+      id="results"
       className="border-b border-[var(--border-hairline)] bg-[var(--bg-page)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -29,16 +29,63 @@ export function AblationAndFiguresSection({
             Section 03 · Empirical Benchmarks & Visual Analytics
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-            Three-Tier Empirical Progression (N = 7,289)
+            Core Visual Analytics (300 DPI)
           </h2>
           <p className="mt-4 text-sm text-[var(--text-secondary)] max-w-3xl">
-            Performance growth anchored on the MMSD3.0 (CIRM) baseline, illustrating the incremental
-            gains from acoustic prosody, conversational context, and calibrated cultural RAG.
+            Empirical analysis of component contributions, risk–coverage trade-offs, and multi-tier
+            growth anchored on the MMSD3.0 benchmark.
           </p>
         </div>
 
+        {/* 4 Core Figures Grid */}
+        <div className="mb-20">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {FIGURES.map((fig) => (
+              <button
+                key={fig.id}
+                type="button"
+                onClick={() => onSelectFigure(fig)}
+                className="group flex flex-col overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-left transition-all hover:border-[var(--accent-teal)] hover:shadow-md"
+              >
+                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-white p-4">
+                  <img
+                    src={fig.src}
+                    alt={fig.title}
+                    className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+                  />
+                  <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/5 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 shadow-xl border border-zinc-200">
+                      <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      Expand Figure
+                    </span>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-teal)] px-1.5 py-0.5 rounded bg-[var(--accent-teal-soft)]/30">
+                      {fig.tag}
+                    </span>
+                  </div>
+                  <h4 className="text-sm font-bold text-[var(--text-primary)]">
+                    {fig.title}
+                  </h4>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {fig.caption}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mb-6">
+          <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+            Three-Tier Empirical Progression (N = 7,289)
+          </h3>
+        </div>
+
         {/* Three-Tier Progression Table */}
-        <div className="mb-16 overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]">
             {/* Tier 1 */}
             <div className="p-6 flex flex-col">
@@ -118,53 +165,6 @@ export function AblationAndFiguresSection({
           </div>
           <div className="bg-[var(--bg-subtle)] px-6 py-3 border-t border-[var(--border-hairline)] text-[10px] font-mono text-[var(--text-muted)]">
             *Uncalibrated (100% coverage): 80.78% Acc / 79.70% F1 / 0.8788 AUC.
-          </div>
-        </div>
-
-        {/* 4 Core Figures Grid */}
-        <div>
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-              Core Visual Analytics (300 DPI)
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {FIGURES.map((fig) => (
-              <button
-                key={fig.id}
-                type="button"
-                onClick={() => onSelectFigure(fig)}
-                className="group flex flex-col overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-left transition-all hover:border-[var(--accent-teal)] hover:shadow-md"
-              >
-                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-white p-4">
-                  <img
-                    src={fig.src}
-                    alt={fig.title}
-                    className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
-                  />
-                  <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/5 flex items-center justify-center opacity-0 group-hover:opacity-100">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 shadow-xl border border-zinc-200">
-                      <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Expand Figure
-                    </span>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-teal)] px-1.5 py-0.5 rounded bg-[var(--accent-teal-soft)]/30">
-                      {fig.tag}
-                    </span>
-                  </div>
-                  <h4 className="text-sm font-bold text-[var(--text-primary)]">
-                    {fig.title}
-                  </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {fig.caption}
-                  </p>
-                </div>
-              </button>
-            ))}
           </div>
         </div>
       </div>

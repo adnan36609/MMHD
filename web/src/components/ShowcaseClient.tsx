@@ -21,19 +21,28 @@ export function ShowcaseClient({ metrics, ood }: ShowcaseClientProps) {
   const [selectedFigure, setSelectedFigure] = useState<FigureItem | null>(null);
   const [selectedScene, setSelectedScene] = useState<RawSceneRecord | null>(null);
 
+  const archFigure: FigureItem = {
+    id: "arch-diagram",
+    src: "/figures/mmhd_12stage_architecture.png",
+    title: "System Architecture",
+    tag: "Architecture",
+    caption:
+      "Five synchronized streams (ASR, 2 keyframes, 16 kHz audio, EasyOCR, emoji) flow through cross-image deltas, 3-turn memory graphs, Cultural RAG, and MLLM pragmatic JSON.",
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <ArchitectureSection onZoomDiagram={() => setSelectedFigure(FIGURES[0])} />
+        <ArchitectureSection onZoomDiagram={() => setSelectedFigure(archFigure)} />
         <AblationAndFiguresSection ood={ood} onSelectFigure={setSelectedFigure} />
         <CorpusExplorerSection onSelectScene={setSelectedScene} />
         <ReproducibilitySection />
       </main>
       <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-card)] py-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 font-mono text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8">
-          <span>MMHD v1.1 · 7,289 Scenes · GroupKFold(video_id)</span>
+          <span>MMHD · 7,289 Scenes · GroupKFold(video_id)</span>
           <span>Editorial Research Showcase · Next.js App Router</span>
         </div>
       </footer>

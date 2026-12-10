@@ -13,36 +13,42 @@ export function ReproducibilitySection() {
       citation: "Zhao et al. (2025)",
       title: "MMSD3.0: A Multi-Image Benchmark for Real-World Multimodal Sarcasm Detection",
       venue: "arXiv:2510.23299",
+      url: "https://arxiv.org/abs/2510.23299",
     },
     {
       id: 2,
       citation: "Chauhan et al. (2021)",
       title: "M2H2: A Multimodal Multiparty Hindi Dataset for Humor Recognition in Conversations",
       venue: "ICMI",
+      url: "https://dl.acm.org/doi/10.1145/3462244.3479959",
     },
     {
       id: 3,
       citation: "Qiu et al. (2023)",
       title: "Detecting Emotional Incongruity of Sarcasm by Commonsense Reasoning (EICR)",
       venue: "Findings of ACL",
+      url: "https://aclanthology.org/2023.findings-acl.402/",
     },
     {
       id: 4,
       citation: "Li et al. (2024)",
       title: "CFMS: Towards Explainable and Fine-Grained Multimodal Sarcasm Detection Benchmark",
       venue: "Scientific Reports",
+      url: "https://www.nature.com/articles/s41598-024-73452-8",
     },
     {
       id: 5,
       citation: "Liu et al. (2021)",
       title: "Swin Transformer + Frequency-Domain Shortcut Debiasing (FreqDebias)",
       venue: "ICCV",
+      url: "https://arxiv.org/abs/2103.14030",
     },
     {
       id: 6,
       citation: "Gal & Ghahramani (2016)",
       title: "K-StyleLoRA + Output-Layer Monte Carlo Dropout Uncertainty Calibration",
       venue: "ICML",
+      url: "https://arxiv.org/abs/1506.02142",
     },
   ];
 
@@ -71,12 +77,18 @@ export function ReproducibilitySection() {
             <div className="mt-8 space-y-6">
               {references.map((ref) => (
                 <div key={ref.id} className="group">
-                  <div className="flex items-baseline gap-3">
+                  <a
+                    href={ref.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-baseline gap-3 group-hover:opacity-80 transition-opacity"
+                  >
                     <span className="text-[10px] font-mono font-bold text-[var(--accent-teal)]">0{ref.id}</span>
-                    <h3 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors">
+                    <h3 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors inline-flex items-center gap-1.5">
                       {ref.citation}
+                      <ArrowUp className="h-3 w-3 rotate-45 opacity-0 group-hover:opacity-100 transition-all" />
                     </h3>
-                  </div>
+                  </a>
                   <p className="ml-7 mt-1 text-xs text-[var(--text-secondary)] italic">
                     {ref.title}
                   </p>

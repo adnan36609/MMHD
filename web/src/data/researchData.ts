@@ -316,20 +316,6 @@ export const ABLATION_ROWS: AblationRow[] = [
 
 export const FIGURES: FigureItem[] = [
   {
-    id: "fig1",
-    src: "/figures/fig1_mmsd3_3tier_growth.png",
-    title: "Three-Tier Empirical Growth",
-    tag: "Growth",
-    caption: "Empirical progression anchored on MMSD3.0 (N = 7,289), demonstrating the impact of MMHD's 12-stage architecture and cultural RAG.",
-  },
-  {
-    id: "fig2",
-    src: "/figures/fig2_groupkfold_robustness.png",
-    title: "Unseen-Video GroupKFold Robustness",
-    tag: "Robustness",
-    caption: "Zero speaker leakage evaluation via GroupKFold(by=video_id), ensuring generalization across unseen video sources.",
-  },
-  {
     id: "fig3",
     src: "/figures/ablation_comparison.png",
     title: "Component & Modality Ablation",
@@ -342,6 +328,20 @@ export const FIGURES: FigureItem[] = [
     title: "Risk–Coverage Trade-Off",
     tag: "Calibration",
     caption: "Uncertainty-aware selective prediction curve via 30-pass MC-Dropout, showing accuracy gains at restricted coverage.",
+  },
+  {
+    id: "fig1",
+    src: "/figures/fig1_mmsd3_3tier_growth.png",
+    title: "Three-Tier Empirical Growth",
+    tag: "Growth",
+    caption: "Empirical progression anchored on MMSD3.0 (N = 7,289), demonstrating the impact of MMHD's 12-stage architecture and cultural RAG.",
+  },
+  {
+    id: "fig2",
+    src: "/figures/fig2_groupkfold_robustness.png",
+    title: "Unseen-Video GroupKFold Robustness",
+    tag: "Robustness",
+    caption: "Zero speaker leakage evaluation via GroupKFold(by=video_id), ensuring generalization across unseen video sources.",
   },
 ];
 
