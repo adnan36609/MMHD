@@ -1,0 +1,267 @@
+[
+  {
+    "case_type": "win_cultural_and_prosody",
+    "sample_id": "gYgveD5B-V0-Scene-035",
+    "video_id": "gYgveD5B-V0",
+    "gold_label": "humorous",
+    "text": "So what do you think when I walk up to in the hallway and I jump on you and start choking you?",
+    "ocr_text": "CONANI 208 HanacehHT DoNPz EAI CONAN HANAGEHENT 208 DoNF PA8 ISAEA Forte Fcate",
+    "prev_3_turns": [
+      {
+        "sample_id": "gYgveD5B-V0-Scene-032",
+        "text": "Have you ever seen me do anything that you thought was on professional? But you squeaky chair over there. Is that you, Kremlin? Sorry."
+      },
+      {
+        "sample_id": "gYgveD5B-V0-Scene-033",
+        "text": "You've abused me? How have I used you? What have I done to you? I believe recently that was choked. I choked."
+      },
+      {
+        "sample_id": "gYgveD5B-V0-Scene-034",
+        "text": "and then you push me so"
+      }
+    ],
+    "image_paths": [
+      "sample_clips/gYgveD5B-V0/extracted/images/gYgveD5B-V0-Scene-035-image-1.jpg",
+      "sample_clips/gYgveD5B-V0/extracted/images/gYgveD5B-V0-Scene-035-image-2.jpg"
+    ],
+    "audio_prosody_key": {
+      "duration_seconds": 4.467,
+      "spectral_centroid_mean": 1553.5292,
+      "spectral_flatness_mean": 0.2904,
+      "rms_mean": 0.0959,
+      "silence_frame_ratio": 0.027
+    },
+    "cultural_rag_top3": [
+      {
+        "term": "long jump",
+        "category": "English Cultural & Lexicon (Act)",
+        "explanation": "the act of jumping as far as possible from a running start",
+        "score": 0.1991
+      },
+      {
+        "term": "broad jump",
+        "category": "English Cultural & Lexicon (Act)",
+        "explanation": "the act of jumping as far as possible from a running start",
+        "score": 0.1967
+      },
+      {
+        "term": "jump shot",
+        "category": "English Cultural & Lexicon (Act)",
+        "explanation": "(basketball) a player releases the basketball at the high point of a jump",
+        "score": 0.153
+      }
+    ],
+    "cirm_neural_prob": 0.0,
+    "text_only_prob": 0.5725,
+    "mmhd_full_prob": 0.6488,
+    "mmhd_margin": 0.1488,
+    "pragmatic_type": "humor",
+    "target": "The intimidating and eccentric office interaction staged by Conan O'Brien with his staff member.",
+    "cues_used": [
+      "facial expression",
+      "body language",
+      "unusual dialogue context"
+    ],
+    "explanation": "Conan O'Brien asks a bizarre, mildly threatening hypothetical question (\"What do you think when I walk up to you in the hallway and I jump on you and start choking you?\") in an absurdly cramped office setting, creating a humorous contrast between his formal attire and unhinged behavior.",
+    "counterfactual_reasoning": "If Conan were conducting a formal, serious performance review, the staff member would look nervous and defensive rather than amused and relaxed."
+  },
+  {
+    "case_type": "win_false_positive_suppression",
+    "sample_id": "hFPn3WRE18w-Scene-029",
+    "video_id": "hFPn3WRE18w",
+    "gold_label": "non_humorous",
+    "text": "I had my pinnicks out not long ago and",
+    "ocr_text": "]DRYBAR ]DRYBAR",
+    "prev_3_turns": [
+      {
+        "sample_id": "hFPn3WRE18w-Scene-026",
+        "text": "Yeah, you're not going to develop a bald spot in the middle of your back. That's not going to happen. Just keeps filling in."
+      },
+      {
+        "sample_id": "hFPn3WRE18w-Scene-027",
+        "text": "So recently, so I've gotten a belly button ring. I just got a scrunchie, you know, just sort of organize it Keep it together. I like to be organized"
+      },
+      {
+        "sample_id": "hFPn3WRE18w-Scene-028",
+        "text": "I love you. Be guys right here about this."
+      }
+    ],
+    "image_paths": [
+      "sample_clips/hFPn3WRE18w/extracted/images/hFPn3WRE18w-Scene-029-image-1.jpg",
+      "sample_clips/hFPn3WRE18w/extracted/images/hFPn3WRE18w-Scene-029-image-2.jpg"
+    ],
+    "audio_prosody_key": {
+      "duration_seconds": 5.005,
+      "spectral_centroid_mean": 1421.5732,
+      "spectral_flatness_mean": 0.2801,
+      "rms_mean": 0.0542,
+      "silence_frame_ratio": 0.0
+    },
+    "cultural_rag_top3": [
+      {
+        "term": "long haul",
+        "category": "English Cultural & Lexicon (Act)",
+        "explanation": "a journey over a long distance",
+        "score": 0.3508
+      },
+      {
+        "term": "endurance riding",
+        "category": "English Cultural & Lexicon (Act)",
+        "explanation": "riding for long hours over long distances",
+        "score": 0.3017
+      },
+      {
+        "term": "long fly",
+        "category": "English Cultural & Lexicon (Act)",
+        "explanation": "a gymnastic exercise involving a long leap from a vaulting horse",
+        "score": 0.2729
+      }
+    ],
+    "cirm_neural_prob": 0.9971,
+    "text_only_prob": 0.6275,
+    "mmhd_full_prob": 0.1774,
+    "mmhd_margin": 0.3226,
+    "pragmatic_type": "none",
+    "target": "none",
+    "cues_used": [
+      "comedian's pose",
+      "microphone setup",
+      "stage backdrop"
+    ],
+    "explanation": "These are sequential video frames of a stand-up comedian telling a personal or observational story during a performance. The imagery alone without audio is part of a standard live comedy routine captured across sequential video frames, not inherently structured as a standalone humorous image meme.",
+    "counterfactual_reasoning": "If the video frames were replaced by static unrelated objects, no narrative about a stand-up comedy performance would be conveyed."
+  },
+  {
+    "case_type": "smart_abstention_deadpan",
+    "sample_id": "0drOTHHMwQk-Scene-309",
+    "video_id": "0drOTHHMwQk",
+    "gold_label": "non_humorous",
+    "text": "play a game where we look at a screen.",
+    "ocr_text": "",
+    "prev_3_turns": [
+      {
+        "sample_id": "0drOTHHMwQk-Scene-306",
+        "text": "Hmm."
+      },
+      {
+        "sample_id": "0drOTHHMwQk-Scene-307",
+        "text": "Paul is an incredible actor and so my"
+      },
+      {
+        "sample_id": "0drOTHHMwQk-Scene-308",
+        "text": "So we're going to..."
+      }
+    ],
+    "image_paths": [
+      "sample_clips/0drOTHHMwQk/extracted/images/0drOTHHMwQk-Scene-309-image-1.jpg",
+      "sample_clips/0drOTHHMwQk/extracted/images/0drOTHHMwQk-Scene-309-image-2.jpg"
+    ],
+    "audio_prosody_key": {
+      "duration_seconds": 2.235,
+      "spectral_centroid_mean": 1281.0626,
+      "spectral_flatness_mean": 0.1772,
+      "rms_mean": 0.0423,
+      "silence_frame_ratio": 0.1441
+    },
+    "cultural_rag_top3": [
+      {
+        "term": "computer screen",
+        "category": "English Cultural & Lexicon (Artifact)",
+        "explanation": "a screen used to display the output of a computer to the user",
+        "score": 0.2149
+      },
+      {
+        "term": "screen pass",
+        "category": "English Cultural & Lexicon (Act)",
+        "explanation": "a short forward pass in which the receiver is protected by a screen of blockers",
+        "score": 0.1911
+      },
+      {
+        "term": "double play",
+        "category": "English Cultural & Lexicon (Act)",
+        "explanation": "the act of getting two players out on one play",
+        "score": 0.1893
+      }
+    ],
+    "cirm_neural_prob": 0.9974,
+    "text_only_prob": 0.4665,
+    "mmhd_full_prob": 0.5033,
+    "mmhd_margin": 0.0033,
+    "pragmatic_type": "humor",
+    "target": "Paul Rudd's excessive or nonchalant drinking while Seth Meyers is talking to the camera",
+    "cues_used": [
+      "facial expressions",
+      "body language",
+      "bar setting",
+      "sequential progression"
+    ],
+    "explanation": "The humor arises from the deadpan contrast between Seth Meyers trying to host a serious conversation or introduction while Paul Rudd is intensely and unapologetically focused on finishing his drink across the sequential frames.",
+    "counterfactual_reasoning": "If Paul Rudd were also looking at the camera and participating in the dialogue instead of continuously drinking, the comedic contrast between the serious host and the distracted drinker would be lost."
+  },
+  {
+    "case_type": "failure_mode_deadpan_irony",
+    "sample_id": "75qGla8fZNw-Scene-044",
+    "video_id": "75qGla8fZNw",
+    "gold_label": "humorous",
+    "text": "and i gotta make sure i watch what i eat",
+    "ocr_text": "c8co PODCASTS cou c8co PODCASTS coU",
+    "prev_3_turns": [
+      {
+        "sample_id": "75qGla8fZNw-Scene-041",
+        "text": "But you say that's the age. That's this window where he said you doesn't happen."
+      },
+      {
+        "sample_id": "75qGla8fZNw-Scene-042",
+        "text": "It's really funny. I don't want to blow it. So that's actually why people do watch it."
+      },
+      {
+        "sample_id": "75qGla8fZNw-Scene-043",
+        "text": "So I'm gonna make sure I go to the hat, drop, yeah."
+      }
+    ],
+    "image_paths": [
+      "sample_clips/75qGla8fZNw/extracted/images/75qGla8fZNw-Scene-044-image-1.jpg",
+      "sample_clips/75qGla8fZNw/extracted/images/75qGla8fZNw-Scene-044-image-2.jpg"
+    ],
+    "audio_prosody_key": {
+      "duration_seconds": 1.935,
+      "spectral_centroid_mean": 1637.7974,
+      "spectral_flatness_mean": 0.249,
+      "rms_mean": 0.1113,
+      "silence_frame_ratio": 0.0625
+    },
+    "cultural_rag_top3": [
+      {
+        "term": "digital watch",
+        "category": "English Cultural & Lexicon (Artifact)",
+        "explanation": "a watch with a digital display",
+        "score": 0.1596
+      },
+      {
+        "term": "listening watch",
+        "category": "English Cultural & Lexicon (Act)",
+        "explanation": "a watch established for the reception of traffic of interest to the unit maintaining the watch",
+        "score": 0.1485
+      },
+      {
+        "term": "watch glass",
+        "category": "English Cultural & Lexicon (Artifact)",
+        "explanation": "a protective cover that protects the face of a watch",
+        "score": 0.1426
+      }
+    ],
+    "cirm_neural_prob": 0.199,
+    "text_only_prob": 0.4226,
+    "mmhd_full_prob": 0.2317,
+    "mmhd_margin": 0.2683,
+    "pragmatic_type": "humor",
+    "target": "The guest's exaggerated reaction of pure joy and amusement.",
+    "cues_used": [
+      "facial expression",
+      "body language",
+      "podcast setting"
+    ],
+    "explanation": "The image captures a genuinely funny and expressive moment of laughter in a podcast setting, creating lighthearted humor through the guest's physical comedy and facial expressions.",
+    "counterfactual_reasoning": "If the guest had a neutral or serious expression instead of laughing with closed eyes and clasped hands, the humorous impact of her reaction would be entirely lost."
+  }
+]
